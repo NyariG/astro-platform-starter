@@ -1,37 +1,57 @@
 ---
 import Logo from '../components/Logo.astro';
+import { CEG } from '../data/ceg';
 
 const navItems = [
-    { linkText: 'Kezdőlap', href: '/' },
     { linkText: 'Szolgáltatások', href: '/#szolgaltatasok' },
-    { linkText: 'Energetikai Tanúsítvány', href: '/energetikai-tanusitvany/' },
+    { linkText: 'Energetikai tanúsítvány', href: '/energetikai-tanusitvany/' },
+    { linkText: 'Árak', href: '/araink/' },
+    { linkText: 'GépészABC', href: '/#gepeszabc' },
     { linkText: 'Blog', href: '/blog/' },
     { linkText: 'Kapcsolat', href: '/#kapcsolat' },
 ];
 ---
 
-<header class="sticky top-0 z-50 w-full border-b border-slate-200 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/60">
-    <div class="container-custom flex h-16 items-center justify-between">
-        <a href="/" class="flex items-center gap-2 font-bold text-xl text-slate-900 hover:text-primary transition">
+<header class="sticky top-0 z-50 w-full bg-white shadow-sm">
+    <div class="container-custom flex h-20 items-center justify-between gap-6">
+        <a href="/" class="flex items-center gap-2 text-xl font-extrabold text-[#0b2545]">
             <Logo />
-             <span class="text-primary">Nyári</span>Terv
+            <span class="font-(family-name:--font-logo) font-extrabold"><span class="text-[#2563eb]">Nyári</span>Terv</span>
         </a>
-        
-        <nav class="hidden md:flex gap-6">
+
+        <nav class="hidden items-center gap-5 lg:flex xl:gap-7" aria-label="Főmenü">
             {navItems.map((item) => (
-                <a href={item.href} class="text-sm font-semibold leading-6 text-slate-900 hover:text-primary transition">
-                    {item.linkText}
-                </a>
+                <a href={item.href} class="text-[0.8125rem] font-medium tracking-wide whitespace-nowrap text-slate-800 uppercase hover:text-primary">{item.linkText}</a>
             ))}
         </nav>
 
-        <div class="flex items-center gap-4">
-            <a href="tel:+36703187843" class="hidden sm:inline-flex btn btn-secondary text-sm px-4 py-2">
-                +36 70 318 7843
-            </a>
-            <a href="/ajanlat" class="btn text-sm px-4 py-2">
-                Ajánlatkérés
-            </a>
+        <div class="flex items-center gap-3">
+            <a href={CEG.telefonHref} class="hidden text-sm font-semibold whitespace-nowrap text-ink 2xl:inline">{CEG.telefon}</a>
+            <a href="/ajanlat" class="btn !rounded-full px-5 py-2.5 text-sm">Ajánlatkérés</a>
+            <details id="mobil-menu" class="group lg:hidden">
+                <summary class="flex size-11 cursor-pointer list-none items-center justify-center rounded-full border border-slate-300 text-ink [&::-webkit-details-marker]:hidden" aria-label="Menü">
+                    <svg class="size-6 group-open:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+                    <svg class="hidden size-6 group-open:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+                </summary>
+                <nav class="absolute inset-x-0 top-full max-h-[calc(100svh-5rem)] overflow-y-auto border-t border-slate-200 bg-white shadow-lg" aria-label="Mobil menü">
+                    <div class="container-custom flex flex-col py-2">
+                        {navItems.map((item) => (
+                            <a href={item.href} class="border-b border-slate-100 py-3.5 text-base font-medium text-slate-800">{item.linkText}</a>
+                        ))}
+                        <a href={CEG.telefonHref} class="py-3.5 text-base font-semibold text-primary">{CEG.telefon}</a>
+                    </div>
+                </nav>
+            </details>
         </div>
     </div>
 </header>
+
+<script>
+    const menu = document.getElementById('mobil-menu') as HTMLDetailsElement | null;
+    menu?.addEventListener('click', (e) => {
+        if ((e.target as Element).closest('a')) menu.open = false;
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && menu) menu.open = false;
+    });
+</script>

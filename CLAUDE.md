@@ -48,6 +48,18 @@ npx vitest run         # teljes teszt-suite
 
 - Képletek: KaTeX. A blogcikkekben `$...$` / `$$...$$` (remark-math + rehype-katex, `astro.config.mjs`); a méretező komponensben `katex.renderToString` (build-időben és a kliens oldali számolásnál is). Új képletet mindig LaTeX-ben írj, sima szövegként (pl. `p0`, `Vmin`) ne.
 
+## Wekerle gyors becslő (blogcikkben)
+
+- Saját oldal: `/wekerle-kalkulator/` (`src/pages/wekerle-kalkulator.astro`, WebApplication + FAQPage séma, a példatáblák build-időben a becslőből). OG-kép: `public/images/og-wekerle-kalkulator.png`. Modellváltozásnál a cikk, az oldal és a `llms.txt` szövegét is egyeztetni kell.
+- A cikk frontmatterében `kalkulator: wekerle` jeleníti meg a „Röviden” után: `src/components/WekerleBecslo.astro`, logika `src/utils/wekerle/becsles.ts` + teszt.
+- Saját, egyszerűsített hőveszteség-modell (átlagos családi ház, U-értékek és rendszerhatásfokok becsültek). Három válasz: 50% valószínű (számított ≥55%), 30% valószínű (≥35%), 30% sem valószínű. Más oldal kalkulátorának adatait nem szabad átvenni.
+
+## Árak oldal (`/araink/`)
+
+- `src/pages/araink.astro`, SSR (`prerender = false`), Netlify CDN-cache 5 perc.
+- A tervezési „-tól” árak a Telegramról szerkeszthető `config/arak` store-ból jönnek (`betoltArak`), ugyanabból, mint az `/ajanlat`. Itt vannak a `hibadiagnosztikaOradij`, `irodaiOradij`, `kiszallasKmDij` (oda-vissza km, a tanúsítványra nem vonatkozik) mezők is.
+- A tanúsítványhoz az oldalon csak a kalkulátorra mutató link van. Az oldalon nincs magyarázó szöveg az árak alatt (a felhasználó kérése).
+
 ## Kapcsolati űrlap és adatkezelés
 
 - `Contact.astro` → `POST /api/kapcsolat` (`src/utils/kapcsolat.ts`, zod, SMTP2GO a `tanusitvany/kuldes.ts` `emailKuldes`-én át, napi 5/IP a `kapcsolat` Blobs-store-ban). Címzett: `KAPCSOLAT_NOTIFY_EMAIL` (alap: info@nyariterv.hu). Külső űrlapszolgáltatás (formsubmit) nincs.

@@ -1,10 +1,16 @@
 import { CEG } from '../data/ceg';
+import { SZERZO } from '../data/blog';
+
+const SZERZO_NEV = SZERZO.nev;
 
 const SZOLGALTATASOK = [
     { nev: 'Családi házak épületgépészeti tervezése', leiras: 'Fűtés, hűtés, szellőzés, víz- és csatornahálózat, hőszivattyús rendszerek tervezése új és felújítandó családi házakhoz.', utvonal: '/' },
     { nev: 'Társasházak épületgépészeti tervezése', leiras: 'Központi gépészet, egyedi mérés, tűzvédelmi rendszerek és szennyvízelvezetés tervezése többlakásos épületekhez.', utvonal: '/' },
+    { nev: 'Épületgépészeti kivitelezés', leiras: 'A megtervezett fűtési, hűtési, szellőzési, víz- és csatornarendszer megépítése tapasztalt csapattal.', utvonal: '/' },
+    { nev: 'Gépészeti hibadiagnosztika', leiras: 'Helyszíni hibakeresés, ha a fűtés, hűtés vagy szellőzés nem úgy működik, ahogy kellene.', utvonal: '/araink/' },
     { nev: 'Energetikai tanúsítvány', leiras: 'Hiteles energetikai tanúsítvány helyszíni felméréssel adásvételhez, bérbeadáshoz és pályázathoz Győrben és környékén.', utvonal: '/energetikai-tanusitvany/' },
-    { nev: 'Tágulási tartály méretezés', leiras: 'Ingyenes online tágulási tartály méretező fűtési és ivóvizes rendszerekhez.', utvonal: '/tagtartaly-meretezo/' }
+    { nev: 'Tágulási tartály méretezés', leiras: 'Ingyenes online tágulási tartály méretező fűtési és ivóvizes rendszerekhez.', utvonal: '/tagtartaly-meretezo/' },
+    { nev: 'Wekerle+ megtakarítás-becslő', leiras: 'Ingyenes online becslő arra, hogy a tervezett felújítás eléri-e a 30% vagy 50% energiamegtakarítást.', utvonal: '/wekerle-kalkulator/' }
 ] as const;
 
 export type Morzsa = { nev: string; utvonal: string };
@@ -42,7 +48,13 @@ export function szervezetSema() {
             { '@type': 'Country', name: 'Magyarország' },
             { '@type': 'AdministrativeArea', name: 'Győr-Moson-Sopron vármegye' }
         ],
-        knowsAbout: ['Épületgépészeti tervezés', 'Energetikai tanúsítás', 'Hőszivattyús rendszerek'],
+        knowsAbout: ['Épületgépészeti tervezés', 'Gépészeti kivitelezés', 'Gépészeti hibadiagnosztika', 'Energetikai tanúsítás', 'Hőszivattyús rendszerek', 'Wekerle+ felújítási program'],
+        founder: {
+            '@type': 'Person',
+            name: SZERZO_NEV,
+            jobTitle: 'Gépészmérnök',
+            hasCredential: { '@type': 'EducationalOccupationalCredential', name: CEG.kamara.engedely, url: CEG.kamara.url }
+        },
         sameAs: [...CEG.profilok],
         hasOfferCatalog: {
             '@type': 'OfferCatalog',

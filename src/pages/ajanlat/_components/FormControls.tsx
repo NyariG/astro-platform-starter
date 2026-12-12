@@ -296,7 +296,7 @@ export function Stepper({ steps, current }: StepperProps) {
             <p className="sr-only" aria-live="polite">
                 {`${current + 1}. lépés a(z) ${steps.length}-ból: ${steps[current]}`}
             </p>
-            <ol className="grid grid-cols-4 gap-2">
+            <ol className="grid grid-cols-[repeat(4,auto)] gap-2 sm:grid-cols-4">
                 {steps.map((label, index) => {
                     const allapot = index < current ? 'kesz' : index === current ? 'aktiv' : 'hatra';
                     return (

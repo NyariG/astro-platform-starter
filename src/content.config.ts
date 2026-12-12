@@ -12,6 +12,7 @@ const blog = defineCollection({
         frissitve: z.coerce.date().optional(),
         vazlat: z.boolean().default(false),
         roviden: z.string().optional(),
+        kalkulator: z.enum(['wekerle']).optional(),
         kep: image().optional(),
         kepAlt: z.string().optional(),
         ogKep: z.string().startsWith('/').optional(),

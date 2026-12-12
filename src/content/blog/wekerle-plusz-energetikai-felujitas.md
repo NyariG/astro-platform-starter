@@ -3,9 +3,11 @@ cim: 'Wekerle+ energetikai felújítás 2027: támogatás, feltételek, teendők
 leiras: 'Akár 15 millió Ft 3%-os hitel és 30–50% vissza nem térítendő támogatás. Mutatjuk, kinek jár, milyen munkákra, és miért a kiinduló tanúsítvánnyal kell kezdeni.'
 kategoria: tamogatasok
 megjelent: 2026-11-19
+frissitve: 2026-12-12
 kep: ../../assets/blog/wekerle-folyamat.svg
 kepAlt: 'A Wekerle+ energetikai felújítás menete: kiinduló tanúsítvány, terv és pályázati anyag, felújítás, záró tanúsítvány. Hitel legfeljebb 15 millió Ft 3%-kal, támogatás D–G besorolásnál 30%, H–I-nél 50%, indulás 2027 februárjában.'
 ogKep: /images/blog/wekerle-plusz-energetikai-felujitas.png
+kalkulator: wekerle
 roviden: 'A Wekerle+ Családi Ház Program 2027 februárjától legfeljebb 15 millió Ft, fix 3%-os hitelt ad energetikai felújításra, ehhez 30% (D–G besorolás) vagy 50% (H–I besorolás) vissza nem térítendő támogatás jár. Feltétel a legalább 30%-os energiamegtakarítás, amit felújítás előtti és utáni energetikai tanúsítvány igazol.'
 gyik:
     - kerdes: 'Mennyi támogatást lehet kapni a Wekerle+ felújítási programban?'
@@ -75,6 +77,8 @@ A program legfontosabb feltétele, hogy a felújítás **legalább 30%-os energi
 1. **Kiinduló tanúsítvány** a felújítás előtt. Ebből derül ki a besorolás, vagyis hogy 30 vagy 50% támogatás jár-e, vagy csak hitel.
 2. **Záró tanúsítvány** a felújítás után. A kettő összevetése mutatja meg, hogy teljesült-e a 30%-os megtakarítás.
 
+Hogy a tervezett munkákkal nagyjából mire számíthat, azt a [Wekerle+ kalkulátorral](/wekerle-kalkulator/) gyorsan megnézheti.
+
 A gyakorlatban ezért nem elég „valamit” felújítani. Előre ki kell számolni, hogy a tervezett munkák együtt elérik-e a 30%-ot. Egy hőszivattyú önmagában sokat javíthat, de ha a ház hővesztesége nagy, szigetelés nélkül a gép is túlméretezett és drága lesz. Erről bővebben a [hőszivattyús cikkünkben](/blog/hoszivattyu-tervezes-elott/) írtunk.
 
 A tanúsítványokról általában, például hogy mennyi ideig érvényesek, az [energetikai tanúsítványról szóló cikkben](/blog/energetikai-tanusitvany-mikor-kotelezo/) olvashat.
@@ -88,15 +92,15 @@ A program 2027 elején indul, a felkészülés azonban hónapokat vehet igénybe
 3. **Kérjen árajánlatokat a felújításra.** A pontos költség kell a hitelkérelemhez és az önerő tervezéséhez.
 4. **Kövesse a felhívást.** A beadás módja és a részt vevő bankok a részletes feltételekkel együtt derülnek ki.
 
-## Miben tudunk segíteni?
+## Miben tudok segíteni?
 
-Nemcsak a tanúsítványt készítjük el, hanem végigvisszük a felújítás gépészeti részét is:
+Nemcsak a tanúsítványt készítem el, hanem a felújítás gépészeti részét is végigviszem:
 
 - **Kiinduló és záró energetikai tanúsítvány** Győrben és környékén.
 - **A pályázati anyag előkészítése**: a szükséges energetikai számítások és dokumentumok.
 - **Gépészeti felújítás tervezése és kivitelezése**: hőszivattyú, melegvízrendszer, termosztatikus szelepek, split klíma.
 
-Így ugyanaz a mérnök számolja ki a 30%-os megtakarítást, aki a gépészetet megtervezi és kivitelezi, és a záró tanúsítványnál nem érheti meglepetés.
+Így egy helyen készül a 30%-os megtakarítás kiszámítása, a gépészet terve és a kivitelezés, és a záró tanúsítványnál nem érheti meglepetés.
 
 A kiinduló tanúsítvány árát az [energetikai tanúsítvány oldalon](/energetikai-tanusitvany/#arajanlat) azonnal kiszámolhatja, a gépészeti felújításról pedig a [kapcsolati űrlapon](/#kapcsolat) vagy telefonon egyeztethetünk.
 

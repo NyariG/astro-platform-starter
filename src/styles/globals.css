@@ -1,16 +1,49 @@
 @import 'tailwindcss';
 
 @theme {
-    --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
-    --color-primary: #2563eb;
+    --font-sans: 'Source Sans 3 Variable', ui-sans-serif, system-ui, sans-serif;
+    --font-cim: 'Lora Variable', Georgia, serif;
+    --font-logo: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+    --color-primary: #5c6b38;
+    --color-primary-dark: #48552b;
+    --color-primary-light: #c9d4a5;
     --color-primary-content: #ffffff;
-    --color-secondary: #64748b;
-    --color-accent: #0ea5e9;
+    --color-secondary: #77715f;
+    --color-accent: #b0703a;
+    --color-ink: #38382a;
+    --color-p-zsalya: #e9eedb;
+    --color-p-barack: #fbead6;
+    --color-p-vaj: #fbf0cc;
+    --color-p-homok: #f4ede0;
+    --color-blue-50: #f7f4ea;
+    --color-blue-100: #e9eedb;
+    --color-blue-300: #c9d4a5;
+    --color-sky-50: #f7f4ea;
+    --color-sky-100: #e9eedb;
+    --color-sky-300: #c9d4a5;
+    --color-slate-50: #faf8f2;
+    --color-slate-100: #f4f0e6;
+    --color-slate-200: #e8e3d5;
+    --color-slate-300: #d6cfbd;
+    --color-slate-400: #a8a18e;
+    --color-slate-500: #77715f;
+    --color-slate-600: #5d5849;
+    --color-slate-700: #48443a;
+    --color-slate-800: #38382a;
+    --color-slate-900: #2f2f23;
 }
 
 @layer base {
     body {
         @apply bg-white text-slate-900 antialiased;
+    }
+
+    h1,
+    h2,
+    h3 {
+        font-family: var(--font-cim);
+        letter-spacing: -0.01em;
+        line-height: 1.2;
     }
 
     h1 {
@@ -25,6 +58,10 @@
         @apply text-2xl font-bold text-slate-800;
     }
 
+    footer a:not(.btn) {
+        color: inherit;
+    }
+
     a:not(.btn) {
         @apply text-primary hover:text-primary/80 transition no-underline;
     }
@@ -32,9 +69,9 @@
 
 @layer components {
     .btn {
-        @apply inline-flex items-center justify-center gap-2 bg-primary text-primary-content cursor-pointer text-center font-semibold no-underline transition-colors shadow-sm hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary;
+        @apply inline-flex items-center justify-center gap-2 bg-primary text-primary-content cursor-pointer text-center font-semibold no-underline transition-colors hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary;
         padding: 0.75rem 1.5rem;
-        border-radius: 0.375rem;
+        border-radius: 0.75rem;
     }
 
     .btn-secondary {
@@ -113,8 +150,8 @@
     }
 
     .cikk pre.astro-code {
-        background-color: #f8fafc !important;
-        color: #0f172a !important;
+        background-color: #faf8f2 !important;
+        color: #2f2f23 !important;
     }
 
     .cikk pre.astro-code span {
@@ -156,4 +193,11 @@
 
 .btn:disabled {
     @apply cursor-not-allowed opacity-60 shadow-none;
+}
+
+@media (max-width: 40rem) {
+    header .btn {
+        padding: 0.75rem 1rem;
+        font-size: 0.8125rem;
+    }
 }

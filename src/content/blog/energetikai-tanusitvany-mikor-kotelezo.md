@@ -3,7 +3,7 @@ cim: 'Energetikai tanúsítvány: mikor kötelező és meddig érvényes?'
 leiras: 'Eladás vagy bérbeadás előtt áll? Összefoglaljuk, mikor kell energetikai tanúsítvány, mikor kell átadni, meddig érvényes, és mik a kivételek.'
 kategoria: energetikai-tanusitas
 megjelent: 2026-10-30
-frissitve: 2026-11-19
+frissitve: 2026-12-12
 roviden: 'Energetikai tanúsítvány adásvételkor, bérbeadáskor és új épület használatbavétele előtt kell. A 2023. november 1. óta kiállított tanúsítvány öt évig hatályos, a szerződéskötésig be kell mutatni, és legkésőbb a birtokbaadáskor át kell adni.'
 kep: ../../assets/blog/tanusitvany-idovonal.svg
 kepAlt: 'Idővonal: a tanúsítvány elkészül, a hirdetésben feltüntetik a besorolást, szerződéskötéskor bemutatják, birtokbaadáskor átadják. A tanúsítvány 5 évig érvényes.'
@@ -69,4 +69,4 @@ Ha nem biztos abban, hogy az ingatlana kivételnek számít-e, inkább kérdezze
 
 A tanúsító a helyszínen felméri az ingatlant, majd a műszaki adatokból elvégzi a számításokat. Egy átlagos felmérés 30–60 percet vesz igénybe. A felmérést megkönnyíti, ha kéznél vannak a tervek, az építés és a felújítások éve, valamint a fűtési rendszer adatai.
 
-A tanúsítvány ára az ingatlan méretétől és típusától függ. Ha Győrben vagy környékén van az ingatlana, nézze meg [energetikai tanúsítási szolgáltatásunkat](/energetikai-tanusitvany/), vagy hívjon minket időpontért.
+A tanúsítvány ára az ingatlan méretétől és típusától függ. Ha Győrben vagy környékén van az ingatlana, nézze meg [energetikai tanúsítási szolgáltatásomat](/energetikai-tanusitvany/), vagy hívjon időpontért.

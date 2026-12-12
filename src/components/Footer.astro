@@ -2,12 +2,12 @@
 const year = new Date().getFullYear();
 ---
 
-<footer class="bg-slate-900 text-white py-12">
+<footer class="bg-ink text-white py-12">
     <div class="container-custom grid grid-cols-1 md:grid-cols-3 gap-8">
         <div>
-            <h3 class="text-xl font-bold mb-4 text-white"><span class="text-primary">Nyári</span>Terv</h3>
+            <p class="text-xl font-bold mb-4 text-white font-(family-name:--font-logo)"><span class="text-[#2563eb]">Nyári</span>Terv</p>
             <p class="text-slate-400 text-sm max-w-xs">
-                Precíz épületgépészeti tervezés. Családi házak, társasházak fűtés, hűtés, szellőzés tervezése.
+                Gépészeti tervezés, kivitelezés és hibadiagnosztika. Nyári Gergő Mátyás gépészmérnök, a GépészABC szerzője.
             </p>
         </div>
         
@@ -16,12 +16,17 @@ const year = new Date().getFullYear();
             <ul class="space-y-2 text-slate-300 text-sm">
                 <li>
                     <a href="mailto:info@nyariterv.hu" class="hover:text-white transition flex items-center gap-2">
-                        ✉️ info@nyariterv.hu
+                        info@nyariterv.hu
+                    </a>
+                </li>
+                <li>
+                    <a href="https://mernokvagyok.hu/nevjegyzek/?id=89262" target="_blank" rel="noopener" class="hover:text-white transition flex items-center gap-2">
+                        Mérnöki kamarai névjegyzék
                     </a>
                 </li>
                 <li>
                     <a href="tel:+36703187843" class="hover:text-white transition flex items-center gap-2">
-                        📞 +36 70/3187843
+                        +36 70 318 7843
                     </a>
                 </li>
             </ul>
@@ -33,6 +38,9 @@ const year = new Date().getFullYear();
                 <li><a href="/" class="hover:text-white transition">Kezdőlap</a></li>
                 <li><a href="/#szolgaltatasok" class="hover:text-white transition">Szolgáltatások</a></li>
                 <li><a href="/energetikai-tanusitvany/" class="hover:text-white transition">Energetikai tanúsítvány</a></li>
+                <li><a href="/wekerle-kalkulator/" class="hover:text-white transition">Wekerle+ kalkulátor</a></li>
+                <li><a href="/araink/" class="hover:text-white transition">Árak</a></li>
+                <li><a href="/#gepeszabc" class="hover:text-white transition">GépészABC</a></li>
                 <li><a href="/blog/" class="hover:text-white transition">Blog</a></li>
                 <li><a href="/#kapcsolat" class="hover:text-white transition">Kapcsolat</a></li>
                 <li><a href="/adatkezelesi" class="hover:text-white transition">Adatkezelési tájékoztató</a></li>
@@ -40,7 +48,7 @@ const year = new Date().getFullYear();
         </div>
     </div>
 
-    <div class="container-custom mt-12 pt-8 border-t border-slate-800 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between text-center sm:text-left text-slate-500 text-sm">
+    <div class="container-custom mt-12 pt-8 border-t border-slate-800 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between text-center sm:text-left text-slate-400 text-sm">
         <p>&copy; {year} Nyári Terv. Minden jog fenntartva.</p>
         <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
             <button type="button" onclick="window.ntConsentReopen && window.ntConsentReopen()" class="hover:text-white transition text-left">Cookie-beállítások</button>

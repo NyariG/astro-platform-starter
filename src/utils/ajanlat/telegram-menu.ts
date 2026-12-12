@@ -31,7 +31,7 @@ function osszegLeiras(r: QuoteRecord): string {
     return r.vanEgyediArazas || r.vegosszeg === null ? 'egyedi' : forint(r.vegosszeg);
 }
 
-type ArCel = 'fix' | 'sav' | 'egyseg' | 'min' | 'felar' | 'energetika' | 'kedvezmeny';
+type ArCel = 'fix' | 'sav' | 'egyseg' | 'min' | 'felar' | 'energetika' | 'kedvezmeny' | 'diag' | 'iroda' | 'km';
 
 const ARCEL_CIMKE: Record<string, string> = {
     fix: 'Díj',
@@ -40,7 +40,10 @@ const ARCEL_CIMKE: Record<string, string> = {
     min: 'Minimumdíj',
     felar: 'Hőtermelő felár',
     energetika: 'Energetikai tanúsítvány díja',
-    kedvezmeny: 'Mennyezet-kedvezmény (%)'
+    kedvezmeny: 'Mennyezet-kedvezmény (%)',
+    diag: 'Helyszíni hibadiagnosztika (Ft/óra)',
+    iroda: 'Irodai óradíj (Ft/óra)',
+    km: 'Kiszállási díj (Ft/km)'
 };
 
 type SzovegMezo = {
@@ -88,6 +91,9 @@ export function alkalmazArCel(a: ArazasKonfig, cel: ArCel, kod: string, index: n
     if (cel === 'felar') uj.hotermeloFelar = ertek;
     else if (cel === 'energetika') uj.energetikaiDij = ertek;
     else if (cel === 'kedvezmeny') uj.kedvezmenySzazalek = ertek;
+    else if (cel === 'diag') uj.hibadiagnosztikaOradij = ertek;
+    else if (cel === 'iroda') uj.irodaiOradij = ertek;
+    else if (cel === 'km') uj.kiszallasKmDij = ertek;
     else {
         const sz = uj.szolgaltatasok.find((s) => s.kod === kod);
         if (!sz) return uj;
@@ -253,7 +259,7 @@ async function arakSzovegekMenu(chatId: number): Promise<void> {
 async function arakMenu(chatId: number): Promise<void> {
     const a = await betoltArak();
     const sorok = a.szolgaltatasok.map((sz) => `• <b>${escHtml(sz.megnevezes)}</b>\n   ${arLeiras(sz)}`);
-    const szoveg = ['💰 <b>Aktuális árak</b> (v' + a.arlistaVerzio + ')', '', ...sorok, '', `Hőtermelő felár: ${ezresPont(a.hotermeloFelar)},- Ft`, `Energetikai díj: ${ezresPont(a.energetikaiDij)},- Ft`, `Mennyezet-kedvezmény: ${a.kedvezmenySzazalek}%`, '', 'Válaszd ki, melyik tétel árát szerkeszted:'].join('\n');
+    const szoveg = ['💰 <b>Aktuális árak</b> (v' + a.arlistaVerzio + ')', '', ...sorok, '', `Hőtermelő felár: ${ezresPont(a.hotermeloFelar)},- Ft`, `Energetikai díj: ${ezresPont(a.energetikaiDij)},- Ft`, `Mennyezet-kedvezmény: ${a.kedvezmenySzazalek}%`, `Hibadiagnosztika: ${ezresPont(a.hibadiagnosztikaOradij)},- Ft/óra`, `Irodai óradíj: ${ezresPont(a.irodaiOradij)},- Ft/óra`, `Kiszállás: ${ezresPont(a.kiszallasKmDij)},- Ft/km`, '', 'Válaszd ki, melyik tétel árát szerkeszted:'].join('\n');
     const svcGombok: InlineButton[][] = [];
     for (let i = 0; i < a.szolgaltatasok.length; i += 2) {
         svcGombok.push(a.szolgaltatasok.slice(i, i + 2).map((sz) => ({ text: `✏️ ${rovidit(sz.megnevezes, 20)}`, callback_data: `arak:svc:${sz.kod}` })));
@@ -265,6 +271,11 @@ async function arakMenu(chatId: number): Promise<void> {
             { text: '✏️ Energetikai díj', callback_data: 'arak:edit:energetika' }
         ],
         [{ text: '✏️ Kedvezmény %', callback_data: 'arak:edit:kedvezmeny' }],
+        [
+            { text: '✏️ Hibadiagnosztika', callback_data: 'arak:edit:diag' },
+            { text: '✏️ Irodai óradíj', callback_data: 'arak:edit:iroda' }
+        ],
+        [{ text: '✏️ Kiszállás Ft/km', callback_data: 'arak:edit:km' }],
         [{ text: '⬅️ Vissza', callback_data: 'menu:arak' }]
     ];
     await sendMessage(chatId, szoveg, { keyboard });

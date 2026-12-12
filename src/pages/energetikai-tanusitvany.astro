@@ -6,6 +6,7 @@ import heroBg from '../assets/tanusitvanyl.png';
 import Megosztas from '../components/Megosztas.astro';
 import TanusitvanyArajanlat from '../components/TanusitvanyArajanlat.astro';
 import WekerleSav from '../components/WekerleSav.astro';
+import { CEG } from '../data/ceg';
 import { morzsaSema, szervezetSema, szolgaltatasSema } from '../utils/seo';
 
 const semak = [
@@ -25,22 +26,23 @@ const semak = [
 const features = [
     {
         title: "Gyors Ügyintézés",
-        description: "A helyszíni felmérést követően akár 24-48 órán belül elkészítjük és hitelesítjük a tanúsítványt.",
+        description: "A helyszíni felmérést követően akár 24-48 órán belül elkészítem és hitelesítem a tanúsítványt.",
         iconPath: "M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"
     },
     {
         title: "Hivatalos Jogosultság",
-        description: "Teljes körű jogosultsággal rendelkezünk, így tanúsítványainkat minden hivatalos ügyhöz elfogadják (adásvétel, bérbeadás, pályázat).",
+        description: `Energetikai tanúsítói (TÉ) jogosultsággal készítem a tanúsítványt, amelyet adásvételhez, bérbeadáshoz és pályázathoz is elfogadnak. Kamarai számok: ${CEG.kamara.szamok}.`,
+        link: { href: CEG.kamara.url, felirat: "Ellenőrizze a kamarai névjegyzékben" },
         iconPath: "M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
     },
     {
         title: "Rugalmas Időpontok",
-        description: "Alkalmazkodunk időbeosztásához: vállalunk felmérést munkaidő után vagy akár hétvégén is, felár nélkül.",
+        description: "Alkalmazkodom időbeosztásához: vállalok felmérést munkaidő után vagy akár hétvégén is, felár nélkül.",
         iconPath: "M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"
     },
     {
         title: "Rejtett Költségek Nélkül",
-        description: "Előre egyeztetett fix áron dolgozunk. Nincsenek utólagos díjak vagy kiszállási költségek a megjelölt körzetben.",
+        description: "Előre egyeztetett fix áron dolgozom. Nincsenek utólagos díjak vagy kiszállási költségek a megjelölt körzetben.",
         iconPath: "M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
     }
 ];
@@ -49,22 +51,22 @@ const processSteps = [
     {
         step: "1",
         title: "Kapcsolatfelvétel",
-        description: "Keressen minket telefonon vagy emailben időpont egyeztetés céljából."
+        description: "Keressen telefonon vagy emailben időpont egyeztetés céljából."
     },
     {
         step: "2",
         title: "Helyszíni Felmérés",
-        description: "Szakemberünk felméri az ingatlant (kb. 30-60 perc), rögzíti a szükséges adatokat."
+        description: "Felmérem az ingatlant (kb. 30-60 perc), rögzíti a szükséges adatokat."
     },
     {
         step: "3",
         title: "Számítás és Hitelesítés",
-        description: "Irodánkban elvégezzük a számításokat és feltöltjük az adatokat az Országos Építésügyi Nyilvántartásba."
+        description: "Elvégzem a számításokat, és feltöltöm az adatokat az Országos Építésügyi Nyilvántartásba."
     },
     {
         step: "4",
         title: "Tanúsítvány Átadása",
-        description: "A hitelesített tanúsítványt elektronikus úton (emailben) küldjük meg Önnek."
+        description: "A hitelesített tanúsítványt elektronikus úton (emailben) küldöm meg Önnek."
     }
 ];
 ---
@@ -76,36 +78,20 @@ const processSteps = [
     semak={semak}
 >
     
-    <section class="relative bg-slate-900 overflow-hidden text-white">
-        <div class="absolute inset-0">
-            <Image 
-                src={heroBg} 
-                alt="Energetikai tanúsítás háttér" 
-                class="w-full h-full object-cover opacity-30" 
-            />
-            <div class="absolute inset-0 bg-slate-900/60"></div>
-        </div>
-
-        <div class="absolute inset-0 opacity-20 bg-[radial-gradient(#2563eb_1px,transparent_1px)] [background-size:16px_16px]"></div>
-
-        <div class="container-custom relative z-10 py-24 sm:py-32 lg:pb-40">
-            <div class="mx-auto max-w-3xl text-center">
-                <h1 class="text-4xl font-bold tracking-tight text-white sm:text-6xl mb-6">
-                    Hiteles Energetikai <span class="text-primary-light">Tanúsítvány</span>
-                </h1>
-                <p class="mt-6 text-lg leading-8 text-slate-200">
-                    Hivatalos dokumentum ingatlan eladáshoz, bérbeadáshoz vagy pályázathoz. 
+    <section class="bg-p-vaj">
+        <div class="container-custom grid items-center gap-10 py-16 sm:py-24 lg:grid-cols-[1.2fr_1fr]">
+            <div>
+                <h1>Hiteles energetikai tanúsítvány</h1>
+                <p class="mt-6 text-xl leading-relaxed text-slate-700">
+                    Hivatalos dokumentum ingatlan eladáshoz, bérbeadáshoz vagy pályázathoz.
                     <strong>Gyors ügyintézés, garantált minőség</strong>.
                 </p>
-                <div class="mt-10 flex items-center justify-center gap-x-6">
-                    <a href="#arajanlat" class="btn bg-primary hover:bg-primary-dark text-white text-base px-8 py-3 border-none">
-                        Ajánlatkérés
-                    </a>
-                    <a href="#folyamat" class="text-sm font-semibold leading-6 text-white hover:text-primary-light transition">
-                        Hogyan működik? <span aria-hidden="true">→</span>
-                    </a>
+                <div class="mt-9 flex flex-wrap items-center gap-3">
+                    <a href="#arajanlat" class="btn px-8 py-3.5">Ajánlatkérés</a>
+                    <a href="#folyamat" class="btn btn-secondary px-6 py-3.5">Hogyan működik?</a>
                 </div>
             </div>
+            <Image src={heroBg} alt="" class="aspect-[4/3] w-full rounded-3xl object-cover" />
         </div>
     </section>
 
@@ -113,9 +99,9 @@ const processSteps = [
     <section class="section bg-white">
         <div class="container-custom">
             <div class="mx-auto max-w-2xl text-center mb-16">
-                <h2 class="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Miért válasszon minket?</h2>
+                <h2 class="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Miért válasszon engem?</h2>
                 <p class="mt-4 text-lg text-slate-600">
-                    Megbízható, gyors és ügyfélközpontú szolgáltatást nyújtunk versenyképes áron.
+                    Megbízható, gyors és ügyfélközpontú szolgáltatást nyújtok versenyképes áron.
                 </p>
             </div>
             
@@ -123,7 +109,7 @@ const processSteps = [
                 {features.map((feature) => (
                     <div class="bg-slate-50 rounded-xl p-6 border border-slate-100 shadow-sm hover:shadow-md transition-shadow">
                         <div class="flex items-center gap-4 mb-4">
-                            <div class="p-3 bg-blue-100 rounded-lg text-primary">
+                            <div class="p-3 bg-p-zsalya rounded-lg text-primary">
                                 <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" d={feature.iconPath} />
                                 </svg>
@@ -133,6 +119,7 @@ const processSteps = [
                         <p class="text-slate-600 leading-relaxed">
                             {feature.description}
                         </p>
+                        {feature.link && <p class="mt-3"><a href={feature.link.href} target="_blank" rel="noopener" class="font-semibold underline underline-offset-4">{feature.link.felirat} →</a></p>}
                     </div>
                 ))}
             </div>
@@ -140,11 +127,11 @@ const processSteps = [
     </section>
 
     <!-- Process Section -->
-    <section id="folyamat" class="section bg-slate-900 text-white">
+    <section id="folyamat" class="section bg-p-zsalya">
         <div class="container-custom">
             <div class="mx-auto max-w-2xl text-center mb-16">
-                <h2 class="text-3xl font-bold tracking-tight text-white sm:text-4xl">A Tanúsítás Folyamata</h2>
-                <p class="mt-4 text-lg text-slate-400">
+                <h2 class="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">A Tanúsítás Folyamata</h2>
+                <p class="mt-4 text-lg text-slate-600">
                     Egyszerű, átlátható lépések a megrendeléstől a kész dokumentumig.
                 </p>
             </div>
@@ -153,11 +140,11 @@ const processSteps = [
                 {processSteps.map((step) => (
                     <div class="relative">
                         <div class="flex flex-col items-center text-center">
-                            <div class="flex items-center justify-center w-12 h-12 rounded-full bg-primary text-white font-bold text-xl mb-6 shadow-lg shadow-primary/30 z-10 relative">
+                            <div class="flex items-center justify-center w-12 h-12 rounded-full bg-primary text-white font-bold text-xl mb-6 z-10 relative">
                                 {step.step}
                             </div>
-                            <h3 class="text-lg font-bold text-white mb-3">{step.title}</h3>
-                            <p class="text-slate-400 text-sm leading-relaxed">
+                            <h3 class="text-lg font-bold text-slate-900 mb-3">{step.title}</h3>
+                            <p class="text-slate-700 text-sm leading-relaxed">
                                 {step.description}
                             </p>
                         </div>
@@ -168,7 +155,7 @@ const processSteps = [
     </section>
 
     <!-- FAQ / Info Section -->
-    <section class="section bg-blue-50">
+    <section class="section bg-p-homok">
         <div class="container-custom">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                 <div>
@@ -208,7 +195,7 @@ const processSteps = [
                     <a href="#arajanlat" class="btn w-full">Árkalkuláció</a>
                 </div>
             </div>
-            <div class="mt-12 flex flex-col items-start gap-4 border-t border-blue-100 pt-8 sm:flex-row sm:items-center sm:justify-between">
+            <div class="mt-12 flex flex-col items-start gap-4 border-t border-slate-300 pt-8 sm:flex-row sm:items-center sm:justify-between">
                 <p class="text-slate-700">
                     Részletesen: <a href="/blog/energetikai-tanusitvany-mikor-kotelezo/" class="font-semibold underline underline-offset-4">Energetikai tanúsítvány: mikor kötelező és meddig érvényes?</a>
                 </p>
@@ -217,7 +204,7 @@ const processSteps = [
         </div>
     </section>
 
-    <WekerleSav sotet />
+    <WekerleSav />
 
     <TanusitvanyArajanlat />
 

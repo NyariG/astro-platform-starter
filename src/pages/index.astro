@@ -2,166 +2,199 @@
 import Layout from '../layouts/Layout.astro';
 import Contact from '../components/Contact.astro';
 import { Image } from 'astro:assets';
-import heroBg from '../assets/hatterkep_jo.png';
-import planningImg from '../assets/planning.jpg';
+import gergoFoto from '../assets/gergo-portre.jpg';
+import konyvBorito from '../assets/blog/epuletgepeszeti-abc-borito.jpg';
 import { getCollection } from 'astro:content';
-import CikkKartyak from '../components/CikkKartyak.astro';
-import WekerleSav from '../components/WekerleSav.astro';
+import { KATEGORIAK } from '../data/blog';
 import { szervezetSema, webhelySema } from '../utils/seo';
+import { CEG } from '../data/ceg';
 
 const legujabbCikkek = (await getCollection('blog', ({ data }) => !data.vazlat)).sort((a, b) => b.data.megjelent.getTime() - a.data.megjelent.getTime()).slice(0, 3);
 
-const services = [
+const konyvLinkek = [{ felirat: 'gepeszabc.hu', href: 'https://gepeszabc.hu/' }];
+
+const szakteruletek = [
     {
-        title: "Családi Házak",
-        description: "Teljes körű gépészeti tervezés új építésű és felújítandó családi házakhoz. A ház adottságaihoz, a nyílászárókhoz és a szigeteléshez igazítva, akár a meglévő gázkazán megtartásával, hibrid rendszerben.",
-        iconPath: "M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25",
-        features: ["Fűtés és hűtés", "Szellőztető rendszerek", "Víz- és csatornahálózat", "Hőszivattyús rendszerek"]
+        cim: 'Tervezés',
+        szoveg: 'Fűtés, hűtés, szellőzés, víz és csatorna családi házakhoz és társasházakhoz. A tervezést mindig hőveszteség-számítással kezdjük, utána tervezünk és méretezünk, majd tételes költségvetési kiírást kap, hogy a kivitelező ne találgasson.',
+        link: { href: '/ajanlat', felirat: 'Ajánlatot kérek' }
     },
     {
-        title: "Társasházak",
-        description: "Többlakásos épületek komplex gépészeti tervezése. Lakásonkénti hőmennyiségmérés, hidraulikai beszabályozás, valamint központi kazánház vagy hőszivattyús kaszkád méretezése és tervezése.",
-        iconPath: "M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5M12 6.75h1.5M15 6.75h1.5M9 10.5h1.5M12 10.5h1.5M15 10.5h1.5M9 14.25h1.5M12 14.25h1.5M15 14.25h1.5M9 18h1.5M12 18h1.5M15 18h1.5",
-        features: ["Központi gépészet", "Egyedi mérési megoldások", "Tűzvédelmi rendszerek", "Szennyvíz elvezetés"]
+        cim: 'Kivitelezés',
+        szoveg: 'Ha engem bíz meg, a kivitelezést is rám bízhatja. Először mérnöki precizitással megtervezzük a rendszert, azután a tapasztalt csapat építi meg a terv szerint. Így biztos lehet benne, hogy tökéletes lesz a fűtési rendszere.',
+        link: { href: '/#kapcsolat', felirat: 'Egyeztessünk' }
     },
     {
-        title: "Energetikai Tanúsítvány",
-        description: "Hiteles energetikai tanúsítványok készítése gyors határidővel, rejtett költségek nélkül. Hivatalos dokumentum adásvételhez és pályázathoz.",
-        iconPath: "M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z",
-        features: ["Akár 24 órán belül", "Hivatalos jogosultság", "Helyszíni felmérés", "Teljes körű ügyintézés"],
-        link: "/energetikai-tanusitvany/"
+        cim: 'Hibadiagnosztika',
+        szoveg: 'Nem melegít, egyenetlenül fűt, zajos, túl sokat fogyaszt vagy gyakran leáll? Megmérem, megkeresem az okát, és megmondom, mit érdemes javítani és mit nem.',
+        link: { href: '/#kapcsolat', felirat: 'Leírom a hibát' }
     },
     {
-        title: "Tervezés és Kivitelezés",
-        description: "Új építésű és felújítási munkákat is vállalok: először elkészítem a gépészeti terveket, majd ezek alapján a kivitelezést is elvégzem, teljes körű garanciával.",
-        iconPath: "M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 004.486-6.336l-3.276 3.277a3.004 3.004 0 01-2.25-2.25l3.276-3.276a4.5 4.5 0 00-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085m-1.745 1.437L5.909 7.5H4.5L2.25 3.75l1.5-1.5L7.5 4.5v1.409l4.26 4.26m-1.745 1.437l1.745-1.437m6.615 8.206L15.75 15.75M4.867 19.125h.008v.008h-.008v-.008z",
-        features: ["Új építésű ingatlanok", "Felújítási munkálatok", "Mérnöki tervek alapján", "Teljes körű garancia"]
+        cim: 'Energetikai tanúsítvány',
+        szoveg: 'Ingatlant ad-vesz vagy pályázik? A tanúsítványt 24 órán belül elkészítem, az árát előre látja.',
+        link: { href: '/energetikai-tanusitvany/', felirat: 'Kiszámolom az árat' }
     }
 ];
 
-const systems = [
-    "Fűtés", "Hűtés", "Szellőzés", "Vízellátás", "Szennyvíz", "Esővíz elvezetés"
+const helyzetek = [
+    'építkezés vagy felújítás előtt áll, és nem szeretne a falban javítani;',
+    'hőszivattyút tervez, és tudni akarja, mekkora kell valójában;',
+    'a fűtése egyenetlen, zajos, vagy többet fogyaszt, mint kellene;',
+    'kivitelezőt keres, és tételes kiírás alapján szeretne ajánlatot kérni;',
+    'eladja az ingatlanát, vagy a Wekerle+ programban pályázna.'
 ];
 ---
 
 <Layout
-    title="Nyári Terv – Precíz épületgépészeti tervezés"
-    description="Fűtés, hűtés, szellőzés, víz- és szennyvízrendszerek tervezése családi házakhoz és társasházakhoz, valamint energetikai tanúsítvány Győrben és környékén."
+    title="Nyári Terv – gépészeti tervezés, kivitelezés és hibadiagnosztika"
+    description="Épületgépészeti tervezés, kivitelezés, hibadiagnosztika és energetikai tanúsítvány Győr környékén, Wekerle+ felújításhoz is. Nyári Gergő Mátyás gépészmérnök."
     semak={[szervezetSema(), webhelySema()]}
 >
-    <!-- Hero Section -->
-    <section class="relative bg-slate-50 overflow-hidden">
-        <div class="absolute inset-0">
-            <Image src={heroBg} alt="Épületgépészeti tervek" loading="eager" fetchpriority="high" class="w-full h-full object-cover opacity-20" />
-        </div>
-        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#2563eb_1px,transparent_1px)] [background-size:16px_16px]"></div>
-        <div class="container-custom relative z-10 py-24 sm:py-32 lg:pb-40">
-            <div class="mx-auto max-w-2xl text-center">
-                <h1 class="text-4xl font-bold tracking-tight text-slate-900 sm:text-6xl mb-6">
-                    Nyári Terv <span class="block text-primary text-2xl sm:text-4xl mt-2 font-medium">Precíz épületgépészeti tervezés</span>
-                </h1>
-                <p class="mt-6 text-lg leading-8 text-slate-600">
-                    Fűtés, hűtés, szellőzés, víz, szennyvíz és esővíz rendszerek tervezése és <strong>kivitelezése</strong>, valamint hiteles energetikai tanúsítványok készítése.
+    <section class="grid bg-p-vaj lg:min-h-[min(calc(100svh-5rem),48rem)] lg:grid-cols-[1.05fr_1fr]">
+        <div class="flex items-center px-4 py-16 sm:px-10 lg:py-20 lg:pr-16 lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))]">
+            <div class="max-w-xl">
+                <p class="text-base font-semibold text-primary">Nyári Gergő Mátyás gépészmérnök · Győr és környéke</p>
+                <h1 class="mt-6 !text-4xl !leading-[1.18] text-balance sm:!text-5xl">Gépészet, ami nemcsak fűt, hanem jól és energiatakarékosan is működik</h1>
+                <p class="mt-7 text-lg leading-loose text-slate-700">
+                    Családi házak és társasházak fűtését, hűtését, szellőzését, víz- és csatornarendszerét tervezzük, és ha szeretné, meg is építjük. Ha pedig Önnél valami nem úgy működik, ahogy kellene, akkor is hívhat, és megkeresem az okát.
                 </p>
-                <div class="mt-10 flex items-center justify-center gap-x-6">
-                    <a href="/ajanlat" class="btn text-base px-8 py-3">
-                        Ajánlatkérés
-                    </a>
-                    <a href="#szolgaltatasok" class="text-sm font-semibold leading-6 text-slate-900 hover:text-primary transition">
-                        Szolgáltatások megtekintése <span aria-hidden="true">→</span>
-                    </a>
+                <div class="mt-10 flex flex-wrap gap-4">
+                    <a href="/ajanlat" class="btn">Ajánlatot kérek</a>
+                    <a href={CEG.telefonHref} class="btn btn-secondary">{CEG.telefon}</a>
                 </div>
+                <a href="#wekerle" class="mt-8 block rounded-2xl border-2 border-accent bg-white p-5 !text-slate-700 hover:bg-p-barack">
+                    <span class="text-sm font-bold text-accent uppercase">Wekerle+ program · 2027 februárjától</span>
+                    <span class="mt-1 block font-(family-name:--font-cim) text-xl font-semibold text-ink">Akár 50% vissza nem térítendő támogatás energetikai felújításra</span>
+                    <span class="mt-2 block font-semibold text-primary">Megnézem a feltételeket →</span>
+                </a>
+            </div>
+        </div>
+        <div class="flex items-center justify-center px-4 pb-16 sm:px-10 lg:py-16">
+            <Image src={gergoFoto} alt="Nyári Gergő Mátyás gépészmérnök" widths={[420, 640, 860]} sizes="(min-width: 640px) 420px, 90vw" loading="eager" fetchpriority="high" class="w-full max-w-[26rem] rounded-[2rem] shadow-[0_30px_60px_-30px_rgb(56_56_42/0.55)]" />
+        </div>
+    </section>
+
+    <section id="bemutatkozas" class="section scroll-mt-20 bg-white" aria-labelledby="bemutatkozas-cim">
+        <div class="container-custom max-w-3xl">
+            <h2 id="bemutatkozas-cim" class="!font-sans !text-base !font-semibold !tracking-normal !text-primary">Rólam</h2>
+            <div class="mt-6 space-y-6 text-lg leading-loose text-slate-700 [&_a]:underline [&_a]:underline-offset-4">
+                <p>
+                    <span class="text-2xl font-semibold text-slate-800">Nyári Gergő Mátyás</span> vagyok, gépészmérnök, energetikai tanúsító és az <a href="#gepeszabc">Épületgépészeti ABC</a> című könyv szerzője. Tanúsítói jogosultságomat ellenőrizheti a <a href={CEG.kamara.url} target="_blank" rel="noopener">Magyar Mérnöki Kamara névjegyzékében</a> (kamarai számok: {CEG.kamara.szamok}).
+                </p>
+                <p>
+                    Épületgépészeti tervezéssel, kivitelezéssel és hibadiagnosztikával foglalkozom. Kivitelezést és hibadiagnosztikát elsősorban Győr környékén, tervezést az ország egész területén vállalok.
+                </p>
+                <p>
+                    Célom, hogy olyan rendszereket tervezzünk és kivitelezzünk, amelyek a beépítés után észrevétlenül, tökéletesen végzik a dolgukat, és Ön észre sem veszi, hogy ott vannak. Mindig előfordulnak hibák, illetve meghibásodások, ezeket a lehető leggyorsabban javítjuk.
+                </p>
             </div>
         </div>
     </section>
 
-    <!-- Services Section -->
-    <section id="szolgaltatasok" class="section bg-white">
+    <section id="szolgaltatasok" class="section bg-p-zsalya">
         <div class="container-custom">
-            <div class="mx-auto max-w-2xl text-center mb-16">
-                <h2 class="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Szolgáltatások</h2>
-                <p class="mt-4 text-lg text-slate-600">
-                    Magánszemélyeknek és beruházóknak készítek engedélyezési és kivitelezési gépészeti terveket, hőtechnikai számításokkal és tételes költségvetési kiírással. Ezekből a kivitelező félreértések és pótmunkák nélkül tud dolgozni.
-                </p>
-            </div>
-            
-            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8">
-                {services.map((service) => (
-                    <div class="bg-slate-50 rounded-2xl p-8 border border-slate-100 hover:shadow-lg transition-shadow duration-300 flex flex-col h-full">
-                        <div class="text-primary mb-6">
-                            <svg class="h-12 w-12" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" d={service.iconPath} />
-                            </svg>
+            <p class="text-center text-base font-semibold text-primary">Szolgáltatások</p>
+            <h2 class="mt-3 text-center">Miben segítek?</h2>
+            <div class="mx-auto mt-14 grid max-w-5xl gap-5 md:grid-cols-2">
+                {
+                    szakteruletek.map((t) => (
+                        <div class="flex flex-col rounded-2xl bg-white p-8 sm:p-10">
+                            <h3 class="!text-3xl">{t.cim}</h3>
+                            <p class="mt-4 flex-1 leading-loose text-slate-700">{t.szoveg}</p>
+                            <a href={t.link.href} class="mt-8 self-start border-b border-primary pb-1 font-medium">{t.link.felirat} →</a>
                         </div>
-                        <h3 class="text-2xl font-bold text-slate-900 mb-4">{service.title}</h3>
-                        <p class="text-slate-600 mb-6 leading-relaxed">
-                            {service.description}
-                        </p>
-                        <ul class="space-y-3 mb-6 flex-grow">
-                            {service.features.map((feature) => (
-                                <li class="flex items-center text-slate-700">
-                                    <svg class="h-5 w-5 text-primary mr-3" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
-                                    </svg>
-                                    {feature}
-                                </li>
-                            ))}
-                        </ul>
-                        {service.link && (
-                            <a href={service.link} class="btn w-full mt-auto">Részletek</a>
-                        )}
-                    </div>
-                ))}
+                    ))
+                }
             </div>
         </div>
     </section>
 
-    <!-- Detailed Systems Section -->
-    <section class="section bg-slate-900 text-white">
-        <div class="container-custom">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-                <div>
-                    <h2 class="text-3xl font-bold tracking-tight sm:text-4xl mb-6 text-white">
-                        Korszerű Rendszerek Tervezése
-                    </h2>
-                    <p class="text-slate-300 text-lg mb-8 leading-relaxed">
-                        Hőveszteség-számítással kezdek, erre épül a padló- és falfűtési körök kiosztása és a <strong>hőszivattyú kiválasztása</strong>. Az alulméretezett gép a leghidegebb napokon elektromos fűtőpatronnal pótolja a hiányt, és ez drága. A túlméretezett gép sűrűn ki-be kapcsol, és hamarabb elhasználódik. A pontos méretezés mindkettőt megelőzi.
+    <section class="section bg-white">
+        <div class="container-custom max-w-6xl">
+            <h2 class="text-center">Hívjon, ha…</h2>
+            <div class="mt-14 grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+                <ul class="divide-y divide-slate-200">
+                    {
+                        helyzetek.map((h) => (
+                            <li class="flex gap-5 py-5 text-lg leading-relaxed text-slate-700">
+                                <span class="text-primary" aria-hidden="true">→</span>
+                                <span>{h}</span>
+                            </li>
+                        ))
+                    }
+                </ul>
+                <div class="rounded-2xl bg-p-vaj p-8 sm:p-12">
+                    <h3 class="!text-3xl">A hőszivattyúnál a méret a lényeg</h3>
+                    <p class="mt-5 leading-loose text-slate-700">
+                        Hőveszteség-számítással kezdünk, erre épül a padló- és falfűtési körök kiosztása és a hőszivattyú kiválasztása. Az alulméretezett gép a leghidegebb napokon elektromos fűtőpatronnal pótolja a hiányt, és ez drága. A túlméretezett gép sűrűn ki-be kapcsol, és hamarabb elhasználódik. A pontos méretezés mindkettőt megelőzi.
                     </p>
-                    <div class="grid grid-cols-2 gap-4">
-                        {systems.map((system) => (
-                            <div class="flex items-center gap-3 p-3 bg-slate-800 rounded-lg">
-                                <div class="h-2 w-2 rounded-full bg-primary"></div>
-                                <span class="font-medium">{system}</span>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-                <div class="relative h-64 lg:h-96 rounded-2xl overflow-hidden bg-slate-800 flex items-center justify-center border border-slate-700">
-                    <Image src={planningImg} alt="Tervezés folyamatban" class="w-full h-full object-cover" />
+                    <p class="mt-6"><a href="/tagtartaly-meretezo/" class="border-b border-primary pb-1 font-medium">Tágulási tartály méretező →</a></p>
                 </div>
             </div>
         </div>
     </section>
 
-    <WekerleSav />
+    <section id="gepeszabc" class="section bg-p-barack">
+        <div class="container-custom grid max-w-5xl items-center gap-12 md:grid-cols-[1fr_1.5fr] lg:gap-20">
+            <Image src={konyvBorito} alt="A GépészABC (Épületgépészeti ABC) könyv borítója" widths={[320, 480, 640]} sizes="320px" class="mx-auto w-full max-w-xs shadow-[0_30px_60px_-25px_rgb(47_43_37/0.45)]" />
+            <div>
+                <p class="text-base font-semibold text-primary">A könyvem</p>
+                <h2 class="mt-3">GépészABC – Épületgépészeti ABC</h2>
+                <p class="mt-6 text-lg leading-loose text-slate-700">
+                    Megírtam azt a könyvet, amit minden építkezőnek a kezébe adnék. Érthetően leírja a fűtést, hűtést, szellőzést, vizet és csatornát, a tipikus drága hibákat és a 12 leggyakoribb szaki-tévhitet, hogy felkészülten tárgyalhasson a tervezővel és a kivitelezővel.
+                </p>
+                <div class="mt-9 flex flex-wrap gap-4">
+                    {konyvLinkek.map((l) => <a href={l.href} target="_blank" rel="noopener" class="btn">Megveszem: {l.felirat}</a>)}
+                    <a href="/blog/epuletgepeszeti-abc-konyv/" class="btn btn-secondary">Mi van benne?</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="wekerle" class="section scroll-mt-20 bg-p-zsalya" aria-labelledby="wekerle-cim">
+        <div class="container-custom max-w-3xl text-center">
+            <p class="text-base font-semibold text-primary">Wekerle+ felújítási program · 2027</p>
+            <h2 id="wekerle-cim" class="mt-4">Akár 50% vissza nem térítendő támogatás energetikai felújításra</h2>
+            <p class="mt-6 text-lg leading-loose text-slate-700">
+                Legfeljebb 15 millió Ft fix 3%-os hitel, amelyből a ház besorolásától függően 30 vagy 50% vissza nem térítendő. A feltétel legalább 30% energiamegtakarítás, ezt két energetikai tanúsítvány igazolja. A felmérést, a pályázati anyagot és a gépészeti felújítást is vállalom.
+            </p>
+            <div class="mt-9 flex flex-wrap justify-center gap-4">
+                <a href="/energetikai-tanusitvany/#arajanlat" class="btn">Kiinduló tanúsítványt kérek</a>
+                <a href="/blog/wekerle-plusz-energetikai-felujitas/" class="btn btn-secondary">Feltételek részletesen</a>
+                <a href="/wekerle-kalkulator/" class="btn btn-secondary">Meglesz a 30%? Számolja ki</a>
+            </div>
+        </div>
+    </section>
 
     {
         legujabbCikkek.length > 0 && (
             <section class="section bg-white">
                 <div class="container-custom">
-                    <div class="mb-12 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-                        <div>
-                            <h2>Friss cikkek a blogon</h2>
-                            <p class="mt-3 text-lg text-slate-600">Gyakorlati válaszok építkezés, felújítás és ingatlaneladás előtt.</p>
-                        </div>
-                        <a href="/blog/" class="font-semibold">Összes cikk →</a>
-                    </div>
-                    <CikkKartyak cikkek={legujabbCikkek} cimSzint="h3" />
+                    <p class="text-center text-base font-semibold text-primary">Blog</p>
+                    <h2 class="mt-3 text-center">Friss cikkek</h2>
+                    <ul class="mt-14 grid gap-12 md:grid-cols-3 md:gap-8">
+                        {legujabbCikkek.map((cikk) => (
+                            <li>
+                                <a href={`/blog/${cikk.id}/`} class="group block">
+                                    <div class="flex aspect-[4/3] items-center justify-center rounded-2xl bg-slate-50 p-6">
+                                        {cikk.data.kep &&
+                                            (cikk.data.kep.format === 'svg' ? (
+                                                <img src={cikk.data.kep.src} alt="" width={cikk.data.kep.width} height={cikk.data.kep.height} loading="lazy" class="max-h-full w-auto mix-blend-multiply" />
+                                            ) : (
+                                                <Image src={cikk.data.kep} alt="" widths={[400, 640]} sizes="(min-width: 768px) 360px, 100vw" class="max-h-full w-auto" />
+                                            ))}
+                                    </div>
+                                    <p class="mt-5 text-xs font-medium tracking-wide text-primary uppercase">{KATEGORIAK[cikk.data.kategoria].nev}</p>
+                                    <h3 class="mt-2 !text-2xl group-hover:underline">{cikk.data.cim}</h3>
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
+                    <p class="mt-12 text-center"><a href="/blog/" class="border-b border-primary pb-1 font-medium">Összes cikk →</a></p>
                 </div>
             </section>
         )
     }
 
-    <!-- Contact Section -->
     <Contact />
 </Layout>

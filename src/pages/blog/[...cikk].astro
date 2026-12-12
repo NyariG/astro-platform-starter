@@ -4,6 +4,7 @@ import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
 import CikkKartyak from '../../components/CikkKartyak.astro';
 import Megosztas from '../../components/Megosztas.astro';
+import WekerleBecslo from '../../components/WekerleBecslo.astro';
 import portre from '../../assets/telefonalos2.png';
 import { KATEGORIAK, SZERZO, datumSzoveg, olvasasiIdo } from '../../data/blog';
 import { cikkSema, gyikSema, morzsaSema, szervezetSema } from '../../utils/seo';
@@ -26,7 +27,7 @@ interface Props {
 
 const { cikk, kapcsolodo } = Astro.props;
 const { Content, headings } = await render(cikk);
-const { cim, leiras, kategoria, megjelent, frissitve, roviden, kep, kepAlt, ogKep, gyik } = cikk.data;
+const { cim, leiras, kategoria, megjelent, frissitve, roviden, kep, kepAlt, ogKep, gyik, kalkulator } = cikk.data;
 const utvonal = `/blog/${cikk.id}/`;
 const kategoriaAdat = KATEGORIAK[kategoria];
 const cta = kategoriaAdat.cta;
@@ -85,6 +86,8 @@ if (gyik?.length) semak.push(gyikSema(gyik));
                         </aside>
                     )
                 }
+
+                {kalkulator === 'wekerle' && <WekerleBecslo beagyazott />}
 
                 {
                     kep && (

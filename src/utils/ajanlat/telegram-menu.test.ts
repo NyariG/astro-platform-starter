@@ -27,6 +27,12 @@ describe('napFormat — dátum-csoport fejléc', () => {
 });
 
 describe('alkalmazArCel — minden ártípus szerkeszthető', () => {
+    it('óradíjak és kilométerdíj módosítása', () => {
+        expect(alkalmazArCel(SEED_ARAK, 'diag', '', 0, 16_000).hibadiagnosztikaOradij).toBe(16_000);
+        expect(alkalmazArCel(SEED_ARAK, 'iroda', '', 0, 13_000).irodaiOradij).toBe(13_000);
+        expect(alkalmazArCel(SEED_ARAK, 'km', '', 0, 180).kiszallasKmDij).toBe(180);
+    });
+
     it('fix díj módosítása', () => {
         const uj = alkalmazArCel(SEED_ARAK, 'fix', 'muszaki_leiras', 0, 70000);
         const sz = uj.szolgaltatasok.find((s) => s.kod === 'muszaki_leiras');

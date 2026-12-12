@@ -6,6 +6,9 @@ export type ArazasKonfig = {
     hotermeloFelar: number;
     kedvezmenySzazalek: number;
     energetikaiDij: number;
+    hibadiagnosztikaOradij: number;
+    irodaiOradij: number;
+    kiszallasKmDij: number;
     arlistaVerzio: string;
 };
 
@@ -46,6 +49,9 @@ export const SEED_ARAK: ArazasKonfig = {
     hotermeloFelar: HOTERMELO_FELAR,
     kedvezmenySzazalek: KEDVEZMENY_SZAZALEK,
     energetikaiDij: ENERGETIKAI_TANUSITVANY_DIJ,
+    hibadiagnosztikaOradij: 15_000,
+    irodaiOradij: 12_000,
+    kiszallasKmDij: 150,
     arlistaVerzio: ARLISTA_VERZIO
 };
 
@@ -76,7 +82,8 @@ export const SEED_KAPCSOLOK: KapcsoloKonfig = {
 };
 
 export async function betoltArak(): Promise<ArazasKonfig> {
-    return olvasKonfig(ARAK_KULCS, SEED_ARAK);
+    const tarolt = await olvasKonfig(ARAK_KULCS, SEED_ARAK);
+    return { ...SEED_ARAK, ...tarolt };
 }
 
 export async function mentsdArak(config: ArazasKonfig, modositotta: string, mit: string): Promise<VerzioMeta> {

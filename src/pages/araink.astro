@@ -1,0 +1,124 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { betoltArak, SEED_ARAK, type ArazasKonfig } from '../utils/ajanlat/admin-config';
+import type { Szolgaltatas } from '../utils/ajanlat/pricing-config';
+import { kanonikusUrl, morzsaSema, szervezetSema } from '../utils/seo';
+import { CEG } from '../data/ceg';
+
+export const prerender = false;
+
+let arak: ArazasKonfig = SEED_ARAK;
+let taroltAr = true;
+try {
+    arak = await betoltArak();
+} catch (hiba) {
+    taroltAr = false;
+    console.error('Az árlista nem olvasható, az alapárak jelennek meg.', hiba);
+}
+
+Astro.response.headers.set('Cache-Control', 'public, max-age=0, must-revalidate');
+Astro.response.headers.set('Netlify-CDN-Cache-Control', taroltAr ? 'public, s-maxage=300' : 'no-store');
+
+const forint = (ertek: number) => `${new Intl.NumberFormat('hu-HU').format(ertek)} Ft`;
+
+const kezdoAr = (sz: Szolgaltatas) => {
+    const ar = sz.arazas;
+    if (ar.tipus === 'fix') return ar.ar;
+    if (ar.tipus === 'egysegar') return ar.minimumDij;
+    return Math.min(...ar.savok.map((s) => s.ar));
+};
+
+const tervek = arak.szolgaltatasok.map((sz) => ({ nev: sz.megnevezes, ar: kezdoAr(sz), kert: sz.kod.startsWith('kert_') || sz.kod === 'ontozorendszer' }));
+
+const csoportok = [
+    { cim: 'Épületgépészeti tervezés', tetelek: tervek.filter((t) => !t.kert) },
+    { cim: 'Kert és öntözés', link: { href: 'https://www.nyarikert.hu/', felirat: 'www.nyarikert.hu' }, tetelek: tervek.filter((t) => t.kert) }
+];
+
+const oradijak = [
+    { nev: 'Helyszíni hibadiagnosztika', ar: `${forint(arak.hibadiagnosztikaOradij)}/óra` },
+    { nev: 'Irodai óradíj', ar: `${forint(arak.irodaiOradij)}/óra` },
+    { nev: 'Kiszállás (oda-vissza megtett út)', ar: `${forint(arak.kiszallasKmDij)}/km` }
+];
+
+const semak = [
+    szervezetSema(),
+    morzsaSema([
+        { nev: 'Kezdőlap', utvonal: '/' },
+        { nev: 'Árak', utvonal: '/araink/' }
+    ]),
+    {
+        '@context': 'https://schema.org',
+        '@type': 'OfferCatalog',
+        name: 'Nyári Terv árlista',
+        url: kanonikusUrl('/araink/'),
+        itemListElement: tervek.map((t) => ({
+            '@type': 'Offer',
+            itemOffered: { '@type': 'Service', name: t.nev, provider: { '@id': `${CEG.url}/#szervezet` } },
+            priceSpecification: { '@type': 'PriceSpecification', minPrice: t.ar, priceCurrency: 'HUF' }
+        }))
+    }
+];
+---
+
+<Layout
+    title="Árak: gépészeti tervezés és hibadiagnosztika – Nyári Terv"
+    description="Fűtés-, víz- és szellőzéstervezés, öntözőrendszer terv, hibadiagnosztika és energetikai tanúsítvány árai Győr környékén, kiszállási díjjal."
+    semak={semak}
+>
+    <section class="bg-p-vaj">
+        <div class="container-custom max-w-4xl py-16 sm:py-20">
+            <h1>Áraink</h1>
+            <p class="mt-6 text-xl leading-relaxed text-slate-700">
+                Előre látja, mire számíthat. A pontos összeget az ajánlatban kapja meg. Alanyi adómentes vagyok, a feltüntetett árakra nem jön áfa.
+            </p>
+            <div class="mt-9"><a href="/ajanlat" class="btn px-8 py-3.5">Pontos ajánlatot kérek</a></div>
+        </div>
+    </section>
+
+    <section class="section bg-white">
+        <div class="container-custom max-w-4xl space-y-16">
+            {
+                csoportok.map((csoport) => (
+                    <div>
+                        <h2>{csoport.cim}</h2>
+                        {csoport.link && <p class="mt-3"><a href={csoport.link.href} target="_blank" rel="noopener" class="font-semibold underline underline-offset-4">{csoport.link.felirat}</a></p>}
+                        <ul class="mt-6 divide-y divide-slate-200 border-y border-slate-200">
+                            {csoport.tetelek.map((t) => (
+                                <li class="flex flex-col gap-1 py-5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8">
+                                    <div>
+                                        <p class="text-lg font-semibold text-ink">{t.nev}</p>
+                                    </div>
+                                    <p class="text-xl font-semibold whitespace-nowrap text-ink">{forint(t.ar)}-tól</p>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                ))
+            }
+        </div>
+    </section>
+
+    <section class="section bg-p-zsalya">
+        <div class="container-custom max-w-4xl">
+            <h2>Hibadiagnosztika és óradíjak</h2>
+            <ul class="mt-6 divide-y divide-slate-300 rounded-3xl bg-white px-6 sm:px-8">
+                {
+                    oradijak.map((t) => (
+                        <li class="flex flex-col gap-1 py-5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8">
+                            <p class="text-lg font-semibold text-ink">{t.nev}</p>
+                            <p class="text-xl font-semibold whitespace-nowrap text-ink">{t.ar}</p>
+                        </li>
+                    ))
+                }
+            </ul>
+        </div>
+    </section>
+
+    <section class="section bg-white">
+        <div class="container-custom max-w-4xl">
+            <h2>Energetikai tanúsítvány</h2>
+            <div class="mt-8"><a href="/energetikai-tanusitvany/#arajanlat" class="btn px-8 py-3.5">Tanúsítvány árának kiszámítása</a></div>
+        </div>
+    </section>
+</Layout>

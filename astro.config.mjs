@@ -17,7 +17,7 @@ export default defineConfig({
     vite: {
         plugins: [tailwindcss()]
     },
-    integrations: [react(), sitemap({ serialize: sitemapLastmod(), filter: (oldal) => !oldal.includes('/404') })],
+    integrations: [react(), sitemap({ customPages: ['https://nyariterv.hu/araink/'], serialize: sitemapLastmod(), filter: (oldal) => !oldal.includes('/404') })],
     adapter: netlify({
         devFeatures: {
             environmentVariables: true

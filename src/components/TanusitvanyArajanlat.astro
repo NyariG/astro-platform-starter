@@ -126,7 +126,7 @@ const cimke = 'mb-1.5 block text-sm font-semibold text-slate-800';
             ki('alapdij').textContent = ar.alapdij === null ? 'egyedi' : forint(ar.alapdij);
             ki('kiszallas').textContent = ar.kiszallas === null ? (telepules.trim() ? 'egyedi' : '–') : forint(ar.kiszallas);
             ki('vegosszeg').textContent = ar.vegosszeg === null ? (ar.nagy || (telepules.trim() && !ar.telepulesIsmert) ? 'Egyedi ár' : '–') : forint(ar.vegosszeg);
-            tavolsag.textContent = ar.km !== null ? `Közúti távolság Abdától: kb. ${ar.km.toLocaleString('hu-HU')} km` : telepules.trim().length > 2 ? 'Ezt a települést nem találjuk a listában. Küldje el így is, egyedi árat adunk.' : '';
+            tavolsag.textContent = ar.km !== null ? `Közúti távolság Abdától: kb. ${ar.km.toLocaleString('hu-HU')} km` : telepules.trim().length > 2 ? 'Ezt a települést nem találom a listában. Küldje el így is, egyedi árat adok.' : '';
             megjegyzes.textContent = ar.vegosszeg !== null ? 'A végösszeg a kiszállási díjat is tartalmazza.' : '';
         }
 
@@ -165,7 +165,7 @@ const cimke = 'mb-1.5 block text-sm font-semibold text-slate-800';
                     urlap.reset();
                     frissit();
                     allapot.className = 'mt-4 text-sm font-semibold text-emerald-300';
-                    allapot.textContent = json.visszaigazolas === false ? 'Köszönjük, megkaptuk! Hamarosan hívjuk a megadott számon.' : 'Köszönjük, megkaptuk! A visszaigazolást elküldtük e-mailben, és hamarosan hívjuk.';
+                    allapot.textContent = json.visszaigazolas === false ? 'Köszönöm, megkaptam! Hamarosan hívom a megadott számon.' : 'Köszönöm, megkaptam! A visszaigazolást elküldtem e-mailben, és hamarosan hívom.';
                     return;
                 }
                 for (const [kulcs, uzenet] of Object.entries(json.hibak ?? {})) {

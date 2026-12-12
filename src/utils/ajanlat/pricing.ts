@@ -18,6 +18,9 @@ const ALAP_ARAK: ArazasKonfig = {
     hotermeloFelar: HOTERMELO_FELAR,
     kedvezmenySzazalek: KEDVEZMENY_SZAZALEK,
     energetikaiDij: ENERGETIKAI_TANUSITVANY_DIJ,
+    hibadiagnosztikaOradij: 15_000,
+    irodaiOradij: 12_000,
+    kiszallasKmDij: 150,
     arlistaVerzio: ARLISTA_VERZIO
 };
 

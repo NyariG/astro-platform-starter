@@ -8,9 +8,11 @@ const OLDAL_FORRASOK = {
     '/': ['src/pages/index.astro', 'src/components/Contact.astro'],
     '/energetikai-tanusitvany/': ['src/pages/energetikai-tanusitvany.astro', 'src/components/TanusitvanyArajanlat.astro'],
     '/tagtartaly-meretezo/': ['src/pages/tagtartaly-meretezo.astro', 'src/components/TagtartalyMeretezo.astro'],
+    '/wekerle-kalkulator/': ['src/pages/wekerle-kalkulator.astro', 'src/components/WekerleBecslo.astro', 'src/utils/wekerle/becsles.ts'],
     '/adatkezelesi/': ['src/pages/adatkezelesi.astro'],
     '/ajanlat/': ['src/pages/ajanlat/index.astro'],
-    '/blog/': ['src/pages/blog/index.astro']
+    '/blog/': ['src/pages/blog/index.astro'],
+    '/araink/': ['src/pages/araink.astro']
 };
 
 function frontmatterDatum(szoveg, mezo) {
