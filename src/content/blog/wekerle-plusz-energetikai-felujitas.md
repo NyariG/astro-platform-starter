@@ -3,7 +3,7 @@ cim: 'Wekerle+ energetikai felújítás 2027: támogatás, feltételek, teendők
 leiras: 'Akár 15 millió Ft 3%-os hitel és 30–50% vissza nem térítendő támogatás. Mutatjuk, kinek jár, milyen munkákra, és miért a kiinduló tanúsítvánnyal kell kezdeni.'
 kategoria: tamogatasok
 megjelent: 2026-11-19
-frissitve: 2026-12-12
+frissitve: 2026-12-24
 kep: ../../assets/blog/wekerle-folyamat.svg
 kepAlt: 'A Wekerle+ energetikai felújítás menete: kiinduló tanúsítvány, terv és pályázati anyag, felújítás, záró tanúsítvány. Hitel legfeljebb 15 millió Ft 3%-kal, támogatás D–G besorolásnál 30%, H–I-nél 50%, indulás 2027 februárjában.'
 ogKep: /images/blog/wekerle-plusz-energetikai-felujitas.png
@@ -44,7 +44,7 @@ A kormány tájékoztatója szerint a Családi Ház Program életkortól függet
 | Önerő | a költség 5%-a, legfeljebb 500 ezer Ft |
 | Indulás | 2027. február |
 
-A támogatás nem kézbe kapott összeg: a hitel tőkéjéből vonják le előtörlesztésként, így a havi törlesztő csökken.
+A támogatás nem kézbe kapott összeg: a hitel tőkéjéből vonják le előtörlesztésként, így csökken a tartozás. Azt, hogy ettől a havi törlesztő lesz kisebb vagy a futamidő rövidebb, a tájékoztató még nem írja le. Mindkét esetet kiszámolhatja a [Wekerle+ kalkulátorral](/wekerle-kalkulator/): a becslés eredménye alatt jelenik meg a pénzügyi rész.
 
 A támogatás mértékét a ház **felújítás előtti energetikai besorolása** határozza meg:
 
@@ -53,6 +53,8 @@ A támogatás mértékét a ház **felújítás előtti energetikai besorolása*
 | A–C | nincs, csak a hitel vehető igénybe |
 | D–G | 30% |
 | H–I | 50% |
+
+Tehát minél rosszabb ma a ház besorolása, annál nagyobb a támogatás. A megtakarításnak viszont mindenkinél legalább 30%-nak kell lennie, és a nagyobb megtakarításért nem jár több támogatás.
 
 A társasházi és panelprogramban a hitel kamatmentes, lakásonként legfeljebb 4 millió Ft (panel) vagy 5 millió Ft (tégla), az önerő lakásonként 200 ezer Ft, az indulás 2027 márciusa.
 
@@ -77,7 +79,7 @@ A program legfontosabb feltétele, hogy a felújítás **legalább 30%-os energi
 1. **Kiinduló tanúsítvány** a felújítás előtt. Ebből derül ki a besorolás, vagyis hogy 30 vagy 50% támogatás jár-e, vagy csak hitel.
 2. **Záró tanúsítvány** a felújítás után. A kettő összevetése mutatja meg, hogy teljesült-e a 30%-os megtakarítás.
 
-Hogy a tervezett munkákkal nagyjából mire számíthat, azt a [Wekerle+ kalkulátorral](/wekerle-kalkulator/) gyorsan megnézheti.
+Hogy a tervezett munkákkal meglesz-e a 30%, és nagyjából mennyi támogatás járhat, azt a [Wekerle+ kalkulátorral](/wekerle-kalkulator/) gyorsan megnézheti.
 
 A gyakorlatban ezért nem elég „valamit” felújítani. Előre ki kell számolni, hogy a tervezett munkák együtt elérik-e a 30%-ot. Egy hőszivattyú önmagában sokat javíthat, de ha a ház hővesztesége nagy, szigetelés nélkül a gép is túlméretezett és drága lesz. Erről bővebben a [hőszivattyús cikkünkben](/blog/hoszivattyu-tervezes-elott/) írtunk.
 

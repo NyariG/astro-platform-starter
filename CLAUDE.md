@@ -50,9 +50,10 @@ npx vitest run         # teljes teszt-suite
 
 ## Wekerle gyors becslő (blogcikkben)
 
-- Saját oldal: `/wekerle-kalkulator/` (`src/pages/wekerle-kalkulator.astro`, WebApplication + FAQPage séma, a példatáblák build-időben a becslőből). OG-kép: `public/images/og-wekerle-kalkulator.png`. Modellváltozásnál a cikk, az oldal és a `llms.txt` szövegét is egyeztetni kell.
+- Saját oldal: `/wekerle-kalkulator/` (`src/pages/wekerle-kalkulator.astro`, WebApplication + FAQPage séma; a kalkulátorok alatt közvetlenül a kiinduló tanúsítvány kiemelt felhívása; példatáblák és „Hogyan számol” leírás a felhasználó kérésére nincs). OG-kép: `public/images/og-wekerle-kalkulator.png`. Modellváltozásnál a cikk, az oldal és a `llms.txt` szövegét is egyeztetni kell.
 - A cikk frontmatterében `kalkulator: wekerle` jeleníti meg a „Röviden” után: `src/components/WekerleBecslo.astro`, logika `src/utils/wekerle/becsles.ts` + teszt.
-- Saját, egyszerűsített hőveszteség-modell (átlagos családi ház, U-értékek és rendszerhatásfokok becsültek). Három válasz: 50% valószínű (számított ≥55%), 30% valószínű (≥35%), 30% sem valószínű. Más oldal kalkulátorának adatait nem szabad átvenni.
+- Saját, egyszerűsített hőveszteség-modell (átlagos családi ház, U-értékek és rendszerhatásfokok becsültek). Két válasz: meglesz-e a kötelező 30% megtakarítás (igen, ha a számított ≥35%), és mennyi támogatás járhat. A támogatás NEM a megtakarítás mértékétől, hanem a ház mai besorolásától függ (A–C 0, D–G 30%, H–I 50%). A mai besorolást `maiBesorolas` becsli: primerenergia / 76 kWh/m²a, C felső határa 160%, G-é 390% (176/2008. Korm. rendelet 3. melléklet); a látogató megadhatja a sajátját. Más oldal kalkulátorának adatait nem szabad átvenni.
+- Pénzügyi rész: `src/components/WekerlePenzugyi.astro` (a becslő alatt, csak eredmény után látszik; a becslő `data-eredmeny` és `data-besorolas` attribútumát és `wekerle-eredmeny` eseményét figyeli), logika `src/utils/wekerle/hitel.ts` + teszt. Fix 3%, max. 15 M Ft, max. 15 év, önerő 5% (max. 500 ezer Ft), támogatás a felvett hitel 30/50%-a a fennálló tőkéből levonva; ha a 30% megtakarítás nem valószínű, 0 Ft. A levonás utáni mód (kisebb törlesztő vagy rövidebb futamidő) választható, mert a kormányzati tájékoztató nem rögzíti. A „tájékoztató jellegű, a pontos számítást a pénzintézettől kell kérni” szöveg kötelező.
 
 ## Árak oldal (`/araink/`)
 

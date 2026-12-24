@@ -1,17 +1,13 @@
 ---
-import { TERV_FELIRATOK } from '../utils/wekerle/becsles';
+import Megosztas from './Megosztas.astro';
+import WekerlePenzugyi from './WekerlePenzugyi.astro';
+import { BESOROLAS_FELIRATOK, TERV_FELIRATOK } from '../utils/wekerle/becsles';
 
 interface Props {
     beagyazott?: boolean;
 }
 
 const { beagyazott = false } = Astro.props;
-
-const lepcsok = [
-    { kod: 'keves', felirat: '30% alatt' },
-    { kod: 'harminc', felirat: '30% körül' },
-    { kod: 'otven', felirat: '50% felett' }
-];
 
 const kerdesek = [
     {
@@ -56,6 +52,11 @@ const kerdesek = [
             { ertek: 'fa', felirat: 'Fa / vegyes tüzelés' },
             { ertek: 'villany', felirat: 'Villanyfűtés' }
         ]
+    },
+    {
+        nev: 'besorolas',
+        cim: 'Tudja a ház mai energetikai besorolását?',
+        valaszok: [{ ertek: '', felirat: 'Nem tudom, becsülje meg' }, ...Object.entries(BESOROLAS_FELIRATOK).map(([ertek, felirat]) => ({ ertek, felirat }))]
     }
 ];
 
@@ -65,10 +66,10 @@ const gomb = 'cursor-pointer rounded-lg border border-slate-300 bg-white px-3.5 
 ---
 
 <section id="kalkulator" class="mb-10 scroll-mt-24 rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:p-7" aria-labelledby="wekerle-becslo-cim">
-    <h2 id="wekerle-becslo-cim" class="text-2xl!">{beagyazott ? 'Gyors becslő: kijön a 30% vagy az 50% megtakarítás?' : 'Számolja ki a saját házára'}</h2>
+    <h2 id="wekerle-becslo-cim" class="text-2xl!">{beagyazott ? 'Gyors becslő: meglesz a 30%, és mennyi támogatás járhat?' : 'Számolja ki a saját házára'}</h2>
     <p class="mt-2 text-slate-600">
         Néhány kattintás, regisztráció nélkül, és látja, mire számíthat.
-        {beagyazott && <a href="/wekerle-kalkulator/" class="font-semibold underline underline-offset-4">Így számol a becslő →</a>}
+        {beagyazott && <a href="/wekerle-kalkulator/" class="font-semibold underline underline-offset-4">Megnyitás külön oldalon →</a>}
     </p>
     <noscript><p class="mt-3 font-semibold text-slate-900">A becslő használatához engedélyezze a JavaScriptet.</p></noscript>
 
@@ -104,13 +105,20 @@ const gomb = 'cursor-pointer rounded-lg border border-slate-300 bg-white px-3.5 
         </fieldset>
     </form>
 
-    <div id="wekerle-eredmeny" class="mt-6 min-h-44 rounded-xl border-l-4 border-slate-300 bg-white p-5" aria-live="polite">
-        <ol class="mb-4 grid grid-cols-3 gap-1.5 text-center text-xs font-bold" aria-hidden="true">
-            {lepcsok.map((lepcso) => <li data-lepcso={lepcso.kod} class="rounded-md bg-slate-200 px-1 py-1.5 text-slate-500">{lepcso.felirat}</li>)}
-        </ol>
-        <p data-cim class="text-xl font-bold text-slate-900">Jelölje be, mit tervez felújítani.</p>
-        <p data-szoveg class="mt-2 text-base text-slate-600">Az eredmény azonnal megjelenik.</p>
-        <p data-javaslat class="mt-3 rounded-lg bg-white/70 p-3 text-base font-semibold text-slate-800" hidden></p>
+    <div id="wekerle-eredmeny" class="mt-6" aria-live="polite">
+        <p data-ures class="rounded-xl border-l-4 border-slate-300 bg-white p-5 text-xl font-bold text-slate-900">Jelölje be, mit tervez felújítani.</p>
+        <div data-valaszok class="grid gap-4 md:grid-cols-2" hidden>
+            <div data-doboz="megtakaritas">
+                <h3 class="text-base!">1. Meglesz a kötelező 30% megtakarítás?</h3>
+                <p data-megtakaritas class="mt-2 text-2xl font-bold text-slate-900"></p>
+                <p data-megtakaritas-szoveg class="mt-2 text-base text-slate-700"></p>
+            </div>
+            <div data-doboz="tamogatas">
+                <h3 class="text-base!">2. Mennyi támogatás járhat?</h3>
+                <p data-tamogatas class="mt-2 text-2xl font-bold text-slate-900"></p>
+                <p data-tamogatas-szoveg class="mt-2 text-base text-slate-700"></p>
+            </div>
+        </div>
         <div data-gombok class="mt-4 flex flex-wrap gap-3" hidden>
             <a href="/energetikai-tanusitvany/#arajanlat" class="btn text-base">Kiinduló tanúsítvány ára</a>
             <a href="/#kapcsolat" class="btn btn-secondary text-base">Kérdezzen rá ingyen</a>
@@ -118,44 +126,35 @@ const gomb = 'cursor-pointer rounded-lg border border-slate-300 bg-white px-3.5 
     </div>
 
     <p class="mt-4 text-sm text-slate-500">
-        Egyszerűsített, tájékoztató becslés egy átlagos családi házra, nem energetikai számítás. A 30%-ot csak a felújítás előtti és utáni <a href="/energetikai-tanusitvany/#arajanlat">energetikai tanúsítvány</a> igazolja. Az itt látott megtakarítás nem azonos a támogatás mértékével: a 30 vagy 50% támogatás a ház mai besorolásától függ.
+        Egyszerűsített, tájékoztató becslés egy átlagos családi házra, nem energetikai számítás. A 30%-ot csak a felújítás előtti és utáni <a href="/energetikai-tanusitvany/#arajanlat">energetikai tanúsítvány</a> igazolja. A besorolás is becslés, a pontosat a kiinduló tanúsítvány adja meg.
     </p>
+    <Megosztas cim="Wekerle+ kalkulátor: meglesz a 30%, és mennyi támogatás járhat?" utvonal="/wekerle-kalkulator/" felirat="Kalkulátor megosztása" class="mt-5 border-t border-slate-200 pt-5" />
 </section>
 
-<script>
-    import { becsles, javaslat, EREDMENY_CIMEK, TERV_FELIRATOK, type Eredmeny, type EpitesKora, type Futes, type Haz, type Tervek } from '../utils/wekerle/becsles';
+<WekerlePenzugyi />
 
-    const EREDMENYEK: Record<Eredmeny, { szoveg: string; keret: string; lepcso: string }> = {
-        otven: {
-            szoveg: 'A tervezett munkákkal a primerenergia-megtakarítás nagy eséllyel az 50%-ot is eléri.',
-            keret: 'border-primary bg-p-zsalya',
-            lepcso: 'bg-primary text-primary-content'
-        },
-        harminc: {
-            szoveg: 'A pályázati feltételhez szükséges 30% jó eséllyel teljesül, az 50% viszont kérdéses.',
-            keret: 'border-accent bg-p-vaj',
-            lepcso: 'bg-accent text-white'
-        },
-        keves: {
-            szoveg: 'Ennyi munka valószínűleg kevés a pályázathoz szükséges 30%-hoz.',
-            keret: 'border-accent bg-p-barack',
-            lepcso: 'bg-accent text-white'
-        }
-    };
+<script>
+    import { becsles, BESOROLAS_FELIRATOK, javaslat, maiBesorolas, TAMOGATAS_ARANY, tamogatasArany, TERV_FELIRATOK, type Besorolas, type EpitesKora, type Futes, type Haz, type Tervek } from '../utils/wekerle/becsles';
 
     const urlap = document.querySelector<HTMLFormElement>('#wekerle-becslo');
     const doboz = document.querySelector<HTMLElement>('#wekerle-eredmeny');
 
-    function mezo<T extends HTMLElement>(nev: string): T {
-        return doboz!.querySelector<T>(`[data-${nev}]`)!;
+    const JO = 'border-primary bg-p-zsalya';
+    const ROSSZ = 'border-accent bg-p-barack';
+
+    function mezo(nev: string): HTMLElement {
+        return doboz!.querySelector<HTMLElement>(`[data-${nev}]`)!;
+    }
+
+    function szinez(nev: string, jo: boolean) {
+        doboz!.querySelector<HTMLElement>(`[data-doboz="${nev}"]`)!.className = `rounded-xl border-l-4 p-5 ${jo ? JO : ROSSZ}`;
     }
 
     function frissit() {
         if (!urlap || !doboz) return;
         const adat = new FormData(urlap);
         const jelolt = adat.getAll('terv');
-        const lepcsok = doboz.querySelectorAll<HTMLElement>('[data-lepcso]');
-        const javaslatMezo = mezo('javaslat');
+        const vanTerv = jelolt.length > 0;
 
         const haz: Haz = {
             epites: adat.get('epites') as EpitesKora,
@@ -165,20 +164,36 @@ const gomb = 'cursor-pointer rounded-lg border border-slate-300 bg-white px-3.5 
             futes: adat.get('futes') as Futes
         };
         const tervek = Object.fromEntries(Object.keys(TERV_FELIRATOK).map((terv) => [terv, jelolt.includes(terv)])) as unknown as Tervek;
-        const kod = jelolt.length ? becsles(haz, tervek) : null;
-        const eredmeny = kod ? EREDMENYEK[kod] : null;
 
-        doboz.className = `mt-6 min-h-44 rounded-xl border-l-4 p-5 ${eredmeny?.keret ?? 'border-slate-300 bg-white'}`;
-        lepcsok.forEach((elem) => {
-            elem.className = `rounded-md px-1 py-1.5 ${elem.dataset.lepcso === kod ? eredmeny!.lepcso : 'bg-slate-200 text-slate-500'}`;
-        });
-        mezo('cim').textContent = kod ? EREDMENY_CIMEK[kod] : 'Jelölje be, mit tervez felújítani.';
-        mezo('szoveg').textContent = eredmeny?.szoveg ?? 'Az eredmény azonnal megjelenik.';
+        const eredmeny = becsles(haz, tervek);
+        const megadott = adat.get('besorolas') as Besorolas | '';
+        const becsult = maiBesorolas(haz);
+        const besorolas = megadott || becsult.besorolas;
+        const arany = tamogatasArany(eredmeny, besorolas);
+        const tipp = javaslat(haz, tervek);
 
-        const tipp = jelolt.length ? javaslat(haz, tervek) : null;
-        javaslatMezo.hidden = !tipp;
-        if (tipp) javaslatMezo.textContent = `Ha ezt is beletervezi: ${TERV_FELIRATOK[tipp.terv].toLowerCase()}, akkor ${EREDMENY_CIMEK[tipp.eredmeny].toLowerCase()}.`;
-        mezo('gombok').hidden = !kod;
+        mezo('megtakaritas').textContent = eredmeny === 'igen' ? 'Valószínűleg igen' : 'Valószínűleg nem';
+        mezo('megtakaritas-szoveg').textContent =
+            eredmeny === 'igen'
+                ? 'A tervezett munkák jó eséllyel elérik a pályázathoz szükséges 30%-ot.'
+                : `Ennyi munka valószínűleg kevés.${tipp ? ` Ha ezt is beletervezi: ${TERV_FELIRATOK[tipp].toLowerCase()}, akkor valószínűleg meglesz.` : ''}`;
+
+        const osztaly = `${megadott ? 'Mai besorolás' : 'Becsült mai besorolás'}: ${BESOROLAS_FELIRATOK[besorolas]}.`;
+        const elmarad = eredmeny === 'nem' && TAMOGATAS_ARANY[besorolas] > 0;
+        const magyarazat = besorolas === 'ac' ? ' Ilyenkor csak a hitel vehető igénybe.' : elmarad ? ` Ezzel ${TAMOGATAS_ARANY[besorolas] * 100}% járna, de csak ha a 30% megtakarítás is megvan.` : '';
+        const hatareset = !megadott && becsult.hatareset ? ' Ez határeset, a tanúsítvány a szomszédos sávot is kihozhatja.' : '';
+        mezo('tamogatas').textContent = arany > 0 ? `A hitel ${arany * 100}%-a` : 'Nincs támogatás';
+        mezo('tamogatas-szoveg').textContent = osztaly + magyarazat + hatareset;
+
+        szinez('megtakaritas', eredmeny === 'igen');
+        szinez('tamogatas', arany > 0);
+        mezo('ures').hidden = vanTerv;
+        mezo('valaszok').hidden = !vanTerv;
+        mezo('gombok').hidden = !vanTerv;
+
+        doboz.dataset.eredmeny = vanTerv ? eredmeny : '';
+        doboz.dataset.besorolas = besorolas;
+        doboz.dispatchEvent(new CustomEvent('wekerle-eredmeny'));
     }
 
     urlap?.addEventListener('change', frissit);

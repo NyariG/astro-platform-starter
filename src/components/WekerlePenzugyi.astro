@@ -1,0 +1,221 @@
+---
+import { FUTAMIDO_MAX_EV, HITEL_MAX } from '../utils/wekerle/hitel';
+
+const levonasok = [
+    { ertek: 'torleszto', felirat: 'Kisebb havi törlesztő' },
+    { ertek: 'futamido', felirat: 'Rövidebb futamidő' }
+];
+
+const osszegek = [
+    { nev: 'beruhazas', cim: 'Teljes beruházási összeg', min: 1_000_000, max: 30_000_000, alap: 11_000_000 },
+    { nev: 'hitel', cim: 'Ebből felvett hitel', min: 500_000, max: HITEL_MAX, alap: 10_000_000 }
+];
+
+const gomb = 'cursor-pointer rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-base font-semibold text-slate-700 transition has-checked:border-primary has-checked:bg-primary has-checked:text-primary-content has-focus-visible:ring-2 has-focus-visible:ring-primary/40';
+const sor = 'flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 border-t border-slate-900/10 py-2.5';
+const ertek = 'text-lg font-bold tabular-nums text-slate-900';
+---
+
+<section id="penzugyi-kalkulator" class="mb-10 scroll-mt-24 rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:p-7" aria-labelledby="wekerle-penzugyi-cim" hidden>
+    <h2 id="wekerle-penzugyi-cim" class="text-2xl!">Mennyi lenne a havi törlesztő?</h2>
+    <p class="mt-2 text-slate-600">Állítsa be, mennyibe kerül a felújítás, és ebből mennyit fedezne hitelből. A kamat fix 3%.</p>
+    <p id="penzugyi-tamogatas" class="mt-4 rounded-lg p-3 text-base font-semibold text-slate-800"></p>
+
+    <form id="wekerle-penzugyi" class="mt-6 space-y-6">
+        {
+            osszegek.map((mezo) => (
+                <div>
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <label for={`penzugyi-${mezo.nev}`} class="font-semibold text-slate-900">{mezo.cim}</label>
+                        <span class="flex items-center gap-2">
+                            <input id={`penzugyi-${mezo.nev}`} name={mezo.nev} type="text" inputmode="numeric" autocomplete="off" value={mezo.alap.toLocaleString('hu-HU')} class="field-input w-36! text-right font-semibold tabular-nums" />
+                            Ft
+                        </span>
+                    </div>
+                    <input type="range" name={`${mezo.nev}-csuszka`} min={mezo.min} max={mezo.max} step="100000" value={mezo.alap} aria-label={`${mezo.cim}, csúszka`} class="mt-2 h-8 w-full cursor-pointer accent-primary" />
+                </div>
+            ))
+        }
+        <p class="-mt-3 text-base text-slate-600">Önerő: <strong data-ki="onero" class="tabular-nums text-slate-900"></strong>. A hitel legfeljebb 15 millió Ft, az önerő legalább 5%, de legfeljebb 500 ezer Ft kötelező.</p>
+
+        <div>
+            <label for="penzugyi-futamido" class="flex justify-between gap-2 font-semibold text-slate-900">Futamidő <span data-ki="futamido"></span></label>
+            <input id="penzugyi-futamido" type="range" name="futamido" min="3" max={FUTAMIDO_MAX_EV} step="1" value={FUTAMIDO_MAX_EV} class="mt-2 h-8 w-full cursor-pointer accent-primary" />
+        </div>
+
+        <div data-tamogatassal>
+            <label for="penzugyi-jovairas" class="mb-2 block font-semibold text-slate-900">Mikor vonják le a támogatást?</label>
+            <select id="penzugyi-jovairas" name="jovairas" class="field-input sm:w-auto!">
+                {[6, 12, 18, 24].map((honap) => <option value={honap} selected={honap === 12}>{honap} hónappal a hitelfelvétel után</option>)}
+            </select>
+            <p class="mt-2 text-base text-slate-600">
+                A hitelt a beruházás kezdetén veszi fel. A támogatást akkor írják jóvá, amikor a felújítás elkészült, és a záró tanúsítvány igazolja a megtakarítást. Válassza ki, a hitelfelvétel után nagyjából mennyi idővel lesz ez meg.
+            </p>
+        </div>
+
+        <fieldset data-tamogatassal>
+            <legend class="mb-2 font-semibold text-slate-900">A támogatás levonása után</legend>
+            <div class="flex flex-wrap gap-2">
+                {
+                    levonasok.map((elem, index) => (
+                        <label class={gomb}>
+                            <input type="radio" name="levonas" value={elem.ertek} checked={index === 0} class="sr-only" />
+                            {elem.felirat}
+                        </label>
+                    ))
+                }
+            </div>
+            <p class="mt-2 text-sm text-slate-500">Azt, hogy melyik érvényesül, a közzétett tájékoztató még nem írja le.</p>
+        </fieldset>
+    </form>
+
+    <div class="mt-6 grid gap-4 md:grid-cols-2">
+        <div class="rounded-xl border-l-4 border-accent bg-p-vaj p-5">
+            <h3 class="mb-3 text-lg!">1. Induláskor</h3>
+            <dl>
+                <div class={sor}><dt>Felvett hitel</dt><dd data-ki="hitel" class={ertek}></dd></div>
+                <div class={sor}><dt>Futamidő</dt><dd data-ki="futamido" class={ertek}></dd></div>
+                <div class={sor}><dt>Havi törlesztő</dt><dd data-ki="torleszto" class="text-2xl font-bold tabular-nums text-slate-900"></dd></div>
+            </dl>
+        </div>
+        <div class="rounded-xl border-l-4 border-primary bg-p-zsalya p-5">
+            <h3 id="penzugyi-utana-cim" class="mb-3 text-lg!">2. Ha kész, és igazolt a megtakarítás</h3>
+            <dl>
+                <div data-tamogatassal class={sor}><dt>Addig még fennálló tőke</dt><dd data-ki="tokeElotte" class={ertek}></dd></div>
+                <div class={sor}><dt>Támogatás, lejön a tőkéből</dt><dd data-ki="tamogatas" class={ertek}></dd></div>
+                <div data-tamogatassal class={sor}><dt>Marad</dt><dd data-ki="tokeUtana" class={ertek}></dd></div>
+                <div data-tamogatassal class={sor}><dt>Hátralévő idő</dt><dd data-ki="hatralevo" class={ertek}></dd></div>
+                <div class={sor}><dt>Havi törlesztő</dt><dd data-ki="ujTorleszto" class="text-2xl font-bold tabular-nums text-slate-900"></dd></div>
+            </dl>
+            <p id="penzugyi-nincs-tamogatas" class="mt-2" hidden>A tartozásból nem vonnak le semmit, a törlesztő végig változatlan.</p>
+        </div>
+    </div>
+    <p id="penzugyi-osszegzes" class="sr-only" aria-live="polite"></p>
+
+    <p class="mt-5 rounded-lg border border-accent bg-white p-4 text-base text-slate-800">
+        <strong>Ezek csak tájékoztató jellegű adatok, nem minősülnek ajánlattételnek.</strong> A pontos számítást a pénzintézettől kell kérni. A számítás a <a href="https://wekerle.kormany.hu/" class="underline underline-offset-4">kormányzati tájékoztató</a> adataiból indul ki, egyenletes havi törlesztéssel, díjak és türelmi idő nélkül. A részletes feltételek még változhatnak.
+    </p>
+</section>
+
+<script>
+    import { BESOROLAS_FELIRATOK, tamogatasArany, type Besorolas, type Eredmeny } from '../utils/wekerle/becsles';
+    import { hitelSzamitas, legnagyobbHitel, type Levonas } from '../utils/wekerle/hitel';
+
+    const szakasz = document.querySelector<HTMLElement>('#penzugyi-kalkulator');
+    const urlap = document.querySelector<HTMLFormElement>('#wekerle-penzugyi');
+    const becslo = document.querySelector<HTMLElement>('#wekerle-eredmeny');
+
+    const forint = (osszeg: number) => `${Math.round(osszeg).toLocaleString('hu-HU')} Ft`;
+    const kerekitett = (osszeg: number, egyseg: number) => (osszeg > 0 ? `kb. ${forint(Math.round(osszeg / egyseg) * egyseg)}` : '0 Ft');
+
+    function idotartam(honapok: number): string {
+        const ev = Math.floor(honapok / 12);
+        const honap = honapok % 12;
+        return [ev && `${ev} év`, honap && `${honap} hónap`].filter(Boolean).join(' ') || 'nincs, a hitel lezárul';
+    }
+
+    if (szakasz && urlap) {
+        const mezo = (nev: string) => urlap.elements.namedItem(nev) as HTMLInputElement;
+        const osszeg = { beruhazas: 0, hitel: 0 };
+        type Osszeg = keyof typeof osszeg;
+
+        const kiir = (nev: string, szoveg: string) => {
+            szakasz.querySelectorAll<HTMLElement>(`[data-ki="${nev}"]`).forEach((elem) => (elem.textContent = szoveg));
+        };
+
+        const beallit = (nev: Osszeg, nyers: number) => {
+            const csuszka = mezo(`${nev}-csuszka`);
+            const plafon = nev === 'hitel' ? legnagyobbHitel(osszeg.beruhazas) : Number(csuszka.max);
+            osszeg[nev] = Math.round(Math.min(Math.max(nyers || 0, Number(csuszka.min)), plafon));
+            csuszka.value = String(osszeg[nev]);
+            mezo(nev).value = osszeg[nev].toLocaleString('hu-HU');
+        };
+
+        const becsloAdat = () => ({
+            eredmeny: (becslo?.dataset.eredmeny ?? '') as Eredmeny | '',
+            besorolas: (becslo?.dataset.besorolas ?? 'dg') as Besorolas
+        });
+
+        const szamol = () => {
+            const { eredmeny: megtakaritas, besorolas } = becsloAdat();
+            const arany = tamogatasArany(megtakaritas || 'nem', besorolas);
+            const futamidoEv = Number(mezo('futamido').value);
+            const adat = new FormData(urlap);
+            const eredmeny = hitelSzamitas({
+                hitel: osszeg.hitel,
+                futamidoEv,
+                tamogatasArany: arany,
+                jovairasHonap: Number(adat.get('jovairas')),
+                levonas: adat.get('levonas') as Levonas
+            });
+            const vanTamogatas = eredmeny.tamogatas > 0;
+
+            kiir('onero', forint(osszeg.beruhazas - osszeg.hitel));
+            kiir('hitel', forint(osszeg.hitel));
+            kiir('futamido', `${futamidoEv} év`);
+            kiir('torleszto', kerekitett(eredmeny.torleszto, 100));
+            kiir('tokeElotte', kerekitett(eredmeny.tokeElotte, 1000));
+            kiir('tamogatas', vanTamogatas ? `− ${forint(eredmeny.tamogatas)}` : '0 Ft');
+            kiir('tokeUtana', kerekitett(eredmeny.tokeUtana, 1000));
+            kiir('hatralevo', idotartam(eredmeny.hatralevoHonap));
+            kiir('ujTorleszto', kerekitett(eredmeny.ujTorleszto, 100));
+
+            szakasz.querySelectorAll<HTMLElement>('[data-tamogatassal]').forEach((elem) => (elem.hidden = !vanTamogatas));
+            szakasz.querySelector<HTMLElement>('#penzugyi-nincs-tamogatas')!.hidden = vanTamogatas;
+            szakasz.querySelector('#penzugyi-utana-cim')!.textContent = vanTamogatas ? '2. Ha kész, és igazolt a megtakarítás' : '2. Támogatás nélkül';
+
+            const sav = szakasz.querySelector<HTMLElement>('#penzugyi-tamogatas')!;
+            sav.classList.toggle('bg-p-zsalya', vanTamogatas);
+            sav.classList.toggle('bg-p-barack', !vanTamogatas);
+            sav.textContent = vanTamogatas
+                ? `A fenti becslésből: a hitel ${arany * 100}%-a lehet támogatás (mai besorolás: ${BESOROLAS_FELIRATOK[besorolas]}).`
+                : besorolas === 'ac'
+                  ? 'A–C besorolásnál nincs támogatás, csak a hitel vehető igénybe.'
+                  : 'A fenti becslés szerint a 30% megtakarítás valószínűleg nem lesz meg, ezért itt 0 Ft támogatással számolunk.';
+        };
+
+        const osszegez = () => {
+            const ertek = (nev: string) => szakasz.querySelector(`dd[data-ki="${nev}"]`)?.textContent;
+            const utana = szakasz.querySelector<HTMLElement>('dl [data-tamogatassal]')!.hidden ? '' : ` A támogatás levonása után ${ertek('ujTorleszto')}, hátralévő idő: ${ertek('hatralevo')}.`;
+            szakasz.querySelector('#penzugyi-osszegzes')!.textContent = `Havi törlesztő induláskor ${ertek('torleszto')}.${utana}`;
+        };
+
+        const mutat = () => {
+            szakasz.hidden = !becsloAdat().eredmeny;
+            szamol();
+        };
+
+        const szovegbol = (nev: Osszeg) => Number(mezo(nev).value.replace(/\D/g, ''));
+
+        urlap.addEventListener('input', (esemeny) => {
+            const nev = (esemeny.target as HTMLInputElement).name;
+            if (nev === 'beruhazas-csuszka') {
+                beallit('beruhazas', Number(mezo(nev).value));
+                beallit('hitel', osszeg.hitel);
+            }
+            if (nev === 'hitel-csuszka') beallit('hitel', Number(mezo(nev).value));
+            szamol();
+        });
+
+        urlap.addEventListener('change', (esemeny) => {
+            const nev = (esemeny.target as HTMLInputElement).name;
+            if (nev === 'beruhazas') {
+                beallit('beruhazas', szovegbol('beruhazas'));
+                beallit('hitel', osszeg.hitel);
+            }
+            if (nev === 'hitel') beallit('hitel', szovegbol('hitel'));
+            szamol();
+            osszegez();
+        });
+
+        urlap.addEventListener('submit', (esemeny) => {
+            esemeny.preventDefault();
+            (document.activeElement as HTMLElement | null)?.blur();
+        });
+
+        becslo?.addEventListener('wekerle-eredmeny', mutat);
+        beallit('beruhazas', szovegbol('beruhazas'));
+        beallit('hitel', szovegbol('hitel'));
+        mutat();
+    }
+</script>

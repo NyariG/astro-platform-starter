@@ -17,7 +17,8 @@ export interface Tervek {
     hoszivattyu: boolean;
 }
 
-export type Eredmeny = 'otven' | 'harminc' | 'keves';
+export type Eredmeny = 'igen' | 'nem';
+export type Besorolas = 'ac' | 'dg' | 'hi';
 export type Terv = keyof Tervek;
 
 export const TERV_FELIRATOK: Record<Terv, string> = {
@@ -28,11 +29,8 @@ export const TERV_FELIRATOK: Record<Terv, string> = {
     hoszivattyu: 'Levegő–víz hőszivattyú'
 };
 
-export const EREDMENY_CIMEK: Record<Eredmeny, string> = {
-    otven: 'Valószínűleg az 50% is meglesz',
-    harminc: 'Valószínűleg a 30% meglesz',
-    keves: 'Valószínűleg még a 30% sem lesz meg'
-};
+export const BESOROLAS_FELIRATOK: Record<Besorolas, string> = { ac: 'A–C', dg: 'D–G', hi: 'H–I' };
+export const TAMOGATAS_ARANY: Record<Besorolas, number> = { ac: 0, dg: 0.3, hi: 0.5 };
 
 const U_ERTEKEK: Record<EpitesKora, { fal: number; teto: number; ablak: number; padlo: number }> = {
     regi: { fal: 1.4, teto: 1.1, ablak: 2.8, padlo: 0.9 },
@@ -53,8 +51,12 @@ const RENDSZEREK: Record<Futes, { hatasfok: number; primer: number }> = {
 
 const VILLAMOS_PRIMER = 2.3;
 const HMV_IGENY = 30;
-export const KUSZOB_OTVEN = 0.55;
-export const KUSZOB_HARMINC = 0.35;
+const KOVETELMENY = 76;
+const HATAR_C = 1.6;
+const HATAR_G = 3.9;
+const HATARSAV = 0.1;
+const NINCS_TERV: Tervek = { fal: false, teto: false, ablak: false, padlo: false, hoszivattyu: false };
+export const KUSZOB = 0.35;
 
 function primerEnergia(haz: Haz, tervek: Tervek): number {
     const alap = U_ERTEKEK[haz.epites];
@@ -81,26 +83,31 @@ function primerEnergia(haz: Haz, tervek: Tervek): number {
 }
 
 export function megtakaritas(haz: Haz, tervek: Tervek): number {
-    const elotte = primerEnergia(haz, { fal: false, teto: false, ablak: false, padlo: false, hoszivattyu: false });
+    const elotte = primerEnergia(haz, NINCS_TERV);
     return 1 - primerEnergia(haz, tervek) / elotte;
 }
 
 export function becsles(haz: Haz, tervek: Tervek): Eredmeny {
-    const arany = megtakaritas(haz, tervek);
-    if (arany >= KUSZOB_OTVEN) return 'otven';
-    if (arany >= KUSZOB_HARMINC) return 'harminc';
-    return 'keves';
+    return megtakaritas(haz, tervek) >= KUSZOB ? 'igen' : 'nem';
 }
 
-export function javaslat(haz: Haz, tervek: Tervek): { terv: Terv; eredmeny: Eredmeny } | null {
-    const mai = becsles(haz, tervek);
+export function maiBesorolas(haz: Haz): { besorolas: Besorolas; hatareset: boolean } {
+    const arany = primerEnergia(haz, NINCS_TERV) / KOVETELMENY;
+    const besorolas = arany <= HATAR_C ? 'ac' : arany <= HATAR_G ? 'dg' : 'hi';
+    const hatareset = [HATAR_C, HATAR_G].some((hatar) => Math.abs(arany / hatar - 1) <= HATARSAV);
+    return { besorolas, hatareset };
+}
+
+export function tamogatasArany(eredmeny: Eredmeny, besorolas: Besorolas): number {
+    return eredmeny === 'igen' ? TAMOGATAS_ARANY[besorolas] : 0;
+}
+
+export function javaslat(haz: Haz, tervek: Tervek): Terv | null {
+    if (becsles(haz, tervek) === 'igen') return null;
     const jeloltek = (Object.keys(TERV_FELIRATOK) as Terv[])
         .filter((terv) => !tervek[terv])
-        .map((terv) => {
-            const bovitett = { ...tervek, [terv]: true };
-            return { terv, eredmeny: becsles(haz, bovitett), arany: megtakaritas(haz, bovitett) };
-        })
-        .filter((jelolt) => jelolt.eredmeny !== mai && jelolt.arany > megtakaritas(haz, tervek))
+        .map((terv) => ({ terv, arany: megtakaritas(haz, { ...tervek, [terv]: true }) }))
+        .filter((jelolt) => jelolt.arany >= KUSZOB)
         .sort((a, b) => b.arany - a.arany);
-    return jeloltek.length ? { terv: jeloltek[0].terv, eredmeny: jeloltek[0].eredmeny } : null;
+    return jeloltek[0]?.terv ?? null;
 }

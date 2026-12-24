@@ -4,33 +4,11 @@ import WekerleBecslo from '../components/WekerleBecslo.astro';
 import { SZERZO, datumSzoveg } from '../data/blog';
 import { CEG } from '../data/ceg';
 import { gyikSema, kanonikusUrl, morzsaSema, szervezetSema } from '../utils/seo';
-import { becsles, EREDMENY_CIMEK, TERV_FELIRATOK, type Haz, type Terv, type Tervek } from '../utils/wekerle/becsles';
 
 const utvonal = '/wekerle-kalkulator/';
 const cim = 'Wekerle kalkulátor: meglesz a 30% energiamegtakarítás?';
-const leiras = 'Ingyenes Wekerle+ megtakarítás-becslő: szigetelés, ablakcsere vagy hőszivattyú elég-e a 30%-hoz, sőt az 50%-hoz? Regisztráció nélkül, azonnali válasz.';
-const frissitve = new Date('2026-12-12');
-
-const peldaHazak: { nev: string; haz: Haz }[] = [
-    {
-        nev: '1980 előtti, szigeteletlen ház, régi ablakok, régi gázkazán',
-        haz: { epites: 'regi', falSzigetelt: false, tetoSzigetelt: false, ujAblak: false, futes: 'regi-gaz' }
-    },
-    {
-        nev: '1980–2005 közötti, szigeteletlen ház, régi ablakok, kondenzációs kazán',
-        haz: { epites: 'kozepes', falSzigetelt: false, tetoSzigetelt: false, ujAblak: false, futes: 'kondenzacios' }
-    }
-];
-
-const peldaTervek: Terv[][] = [['ablak'], ['fal'], ['hoszivattyu'], ['fal', 'teto'], ['fal', 'teto', 'ablak'], ['fal', 'teto', 'hoszivattyu']];
-
-const peldak = peldaHazak.map(({ nev, haz }) => ({
-    nev,
-    sorok: peldaTervek.map((lista) => {
-        const tervek = Object.fromEntries(Object.keys(TERV_FELIRATOK).map((terv) => [terv, lista.includes(terv as Terv)])) as unknown as Tervek;
-        return { munkak: lista.map((terv) => TERV_FELIRATOK[terv]).join(' + '), eredmeny: EREDMENY_CIMEK[becsles(haz, tervek)] };
-    })
-}));
+const leiras = 'Ingyenes Wekerle+ megtakarítás-becslő: meglesz-e a kötelező 30%, mennyi támogatás járhat, és mennyi lenne a havi törlesztő? Regisztráció nélkül.';
+const frissitve = new Date('2026-12-24');
 
 const kovetelmenyek = [
     { szerkezet: 'Homlokzati fal', u: '0,24' },
@@ -39,7 +17,7 @@ const kovetelmenyek = [
     { szerkezet: 'Fa vagy PVC keretes homlokzati nyílászáró', u: '1,10' }
 ];
 
-const gyik = [
+const gyik: { kerdes: string; valasz: string; uErtekek?: boolean }[] = [
     {
         kerdes: 'Mekkora energiamegtakarítás kell a Wekerle+ programhoz?',
         valasz: 'A kormány tájékoztatója szerint legalább 30%. Ezt a felújítás előtt és után készült energetikai tanúsítvány összevetése igazolja.'
@@ -53,8 +31,17 @@ const gyik = [
         valasz: 'Szigeteletlen, gázzal fűtött régi háznál sokszor igen, korszerűbb háznál már nem biztos. Fatüzelésről váltva keveset hozhat, mert a tűzifának kedvező a primerenergia-tényezője.'
     },
     {
-        kerdes: 'Az 50% megtakarítás 50% támogatást jelent?',
-        valasz: 'Nem. A kormány tájékoztatója szerint a vissza nem térítendő rész mértéke a ház felújítás előtti energetikai besorolásától függ: D–G osztálynál 30%, H–I osztálynál 50%. A megtakarítás és a támogatás két külön dolog.'
+        kerdes: 'Mitől függ, hogy 30 vagy 50% támogatás jár?',
+        valasz: 'A ház felújítás előtti energetikai besorolásától. A kormány tájékoztatója szerint D–G osztálynál a hitel 30%-a, H–I osztálynál 50%-a a támogatás, A–C osztálynál csak a hitel vehető igénybe. A megtakarításnak mindenkinél legalább 30%-nak kell lennie, az ennél nagyobb megtakarításért nem jár több támogatás.'
+    },
+    {
+        kerdes: 'Mennyi a Wekerle+ felújítási hitel havi törlesztője?',
+        valasz: '10 millió Ft hitelnél, 15 évre, fix 3% kamattal körülbelül havi 69 100 Ft. Ha a 30% támogatást, vagyis 3 millió Ft-ot egy év múlva levonják a tőkéből, és a futamidő vége nem változik, a törlesztő körülbelül 47 200 Ft-ra csökken. Ez tájékoztató számítás, a pontos összeget a pénzintézettől kell kérni.'
+    },
+    {
+        kerdes: 'Milyen hőátbocsátási értéket kell hoznia a felújított szerkezetnek?',
+        valasz: `A 9/2023. (V. 25.) ÉKM rendelet 1. melléklete szerint legfeljebb ennyi lehet az U-érték (W/m²K, minél kisebb, annál jobb): ${kovetelmenyek.map((sor) => `${sor.szerkezet.toLowerCase()}: ${sor.u}`).join('; ')}.`,
+        uErtekek: true
     },
     {
         kerdes: 'Elfogadják a kalkulátor eredményét a pályázatnál?',
@@ -94,7 +81,7 @@ const semak = [
             <div class="mx-auto max-w-3xl">
                 <h1 class="text-3xl font-bold tracking-tight sm:text-5xl">Wekerle+ kalkulátor: meglesz a 30% energiamegtakarítás?</h1>
                 <p class="mt-5 text-lg leading-8 text-slate-700">
-                    A Wekerle+ felújítási programhoz a kormány tájékoztatója szerint legalább <strong>30% energiamegtakarítás</strong> kell. Egy régi, szigeteletlen háznál ezt általában a fal és a padlás vagy tető szigetelése együtt hozza, egyetlen ablakcsere viszont kevés. Az alábbi becslő a saját házára ad gyors választ.
+                    A Wekerle+ felújítási programhoz a kormány tájékoztatója szerint legalább <strong>30% energiamegtakarítás</strong> kell. Egy régi, szigeteletlen háznál ezt általában a fal és a padlás vagy tető szigetelése együtt hozza, egyetlen ablakcsere viszont kevés. Az alábbi becslő a saját házára ad gyors választ, megbecsüli a várható támogatást, utána pedig a hitel havi törlesztőjét is kiszámolhatja.
                 </p>
                 <p class="mt-5 text-sm text-slate-600">
                     Készítette: {SZERZO.nev}, {SZERZO.beosztas.toLowerCase()} · Frissítve: <time datetime={frissitve.toISOString()}>{datumSzoveg(frissitve)}</time>
@@ -106,86 +93,54 @@ const semak = [
     <div class="container-custom py-12 sm:py-16">
         <div class="mx-auto max-w-3xl">
             <WekerleBecslo />
+            <section id="kovetkezo-lepes" class="mb-12 rounded-2xl bg-primary-dark p-6 text-white sm:p-9" aria-labelledby="kovetkezo-lepes-cim">
+                <p class="font-semibold text-primary-light">Mi a következő lépés?</p>
+                <h2 id="kovetkezo-lepes-cim" class="mt-1 text-white!">Készíttesse el a kiinduló energetikai tanúsítványt!</h2>
+                <p class="mt-4 text-lg leading-8">
+                    <strong>Még a felújítás megkezdése előtt kell elkészülnie.</strong> Ebből derül ki a ház mai besorolása, vagyis hogy 30%, 50% vagy semennyi támogatás jár, és ehhez mérik a 30% megtakarítást is.
+                </p>
+                <a href="/energetikai-tanusitvany/#arajanlat" class="btn mt-6 bg-white! text-lg text-primary-dark! hover:bg-p-zsalya!">Kiszámolom a tanúsítvány árát</a>
+                <p class="mt-6 text-base">
+                    A program feltételeit és a teendőket a <a href="/blog/wekerle-plusz-energetikai-felujitas/" class="font-semibold text-white! underline underline-offset-4">Wekerle+ cikkben</a> gyűjtöttem össze, a hőszivattyús tervezésről pedig <a href="/blog/hoszivattyu-tervezes-elott/" class="font-semibold text-white! underline underline-offset-4">itt olvashat</a>.
+                </p>
+            </section>
         </div>
         <div class="cikk mx-auto max-w-3xl">
-            <h2>Mit ad ki a becslő néhány tipikus házra?</h2>
-            <p>A táblázatok a fenti becslő számításával készültek, átlagos, földszintes családi házra.</p>
-            {
-                peldak.map((pelda) => (
-                    <div class="overflow-x-auto">
-                        <table>
-                            <caption class="mb-2 text-left font-semibold text-slate-900">{pelda.nev}</caption>
-                            <thead>
-                                <tr>
-                                    <th scope="col">Tervezett munka</th>
-                                    <th scope="col">Becsült eredmény</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {pelda.sorok.map((sor) => (
-                                    <tr>
-                                        <td>{sor.munkak}</td>
-                                        <td>{sor.eredmeny}</td>
-                                    </tr>
-                                ))}
-                            </tbody>
-                        </table>
-                    </div>
-                ))
-            }
-
-            <h2>Hogyan számol a becslő?</h2>
-            <p>
-                Egyszerű hőveszteség-számítással. A ház kora, a szigetelés és az ablakok alapján becsüli a falon, tetőn, padlón, ablakon és a szellőzéssel elvesző hőt. Ehhez hozzáadja a melegvíz igényét, majd a fűtési rendszer hatásfokával és a primerenergia-tényezővel (gáz 1,1, villamos energia 2,3, tűzifa 0,6) átszámolja primerenergiára. A felújítás előtti és utáni érték aránya adja a megtakarítást.
-            </p>
-            <p>A válasz szándékosan óvatos:</p>
-            <ul>
-                <li><strong>50% valószínű</strong>, ha a számított megtakarítás legalább 55%.</li>
-                <li><strong>30% valószínű</strong>, ha legalább 35%.</li>
-                <li><strong>30% sem valószínű</strong> minden más esetben.</li>
-            </ul>
-            <p>
-                A becslő nem ismeri a ház tényleges méreteit, falanyagát, tájolását és a meglévő szerkezetek vastagságát, ezért a valós eredmény eltérhet. Határesetben kérjen tényleges számítást.
-            </p>
-
-            <h2>Milyen hőátbocsátási értéket kell hoznia a felújított szerkezetnek?</h2>
-            <p>A 9/2023. (V. 25.) ÉKM rendelet 1. melléklete szerinti követelmények (U, W/m²K, minél kisebb, annál jobb):</p>
-            <table>
-                <thead>
-                    <tr>
-                        <th scope="col">Szerkezet</th>
-                        <th scope="col">Legfeljebb (W/m²K)</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {
-                        kovetelmenyek.map((sor) => (
-                            <tr>
-                                <td>{sor.szerkezet}</td>
-                                <td>{sor.u}</td>
-                            </tr>
-                        ))
-                    }
-                </tbody>
-            </table>
-            <p>
-                Forrás: <a href="https://njt.jog.gov.hu/jogszabaly/2023-9-20-8X">9/2023. (V. 25.) ÉKM rendelet</a>, a program feltételei: <a href="https://wekerle.kormany.hu/">wekerle.kormany.hu</a>. A részletes pályázati felhívás még nem jelent meg.
-            </p>
-
             <h2>Gyakori kérdések</h2>
             {
                 gyik.map((elem) => (
                     <details class="rounded-xl border border-slate-200 bg-white p-5">
                         <summary class="cursor-pointer font-semibold text-slate-900">{elem.kerdes}</summary>
-                        <p class="mt-3 text-slate-600">{elem.valasz}</p>
+                        {elem.uErtekek ? (
+                            <div class="mt-3 space-y-3 text-slate-600">
+                                <p>A 9/2023. (V. 25.) ÉKM rendelet 1. melléklete szerinti követelmények (U, W/m²K, minél kisebb, annál jobb):</p>
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">Szerkezet</th>
+                                            <th scope="col">Legfeljebb (W/m²K)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {kovetelmenyek.map((sor) => (
+                                            <tr>
+                                                <td>{sor.szerkezet}</td>
+                                                <td>{sor.u}</td>
+                                            </tr>
+                                        ))}
+                                    </tbody>
+                                </table>
+                                <p>
+                                    Forrás: <a href="https://njt.jog.gov.hu/jogszabaly/2023-9-20-8X">9/2023. (V. 25.) ÉKM rendelet</a>, a program feltételei: <a href="https://wekerle.kormany.hu/">wekerle.kormany.hu</a>. A részletes pályázati felhívás még nem jelent meg.
+                                </p>
+                            </div>
+                        ) : (
+                            <p class="mt-3 text-slate-600">{elem.valasz}</p>
+                        )}
                     </details>
                 ))
             }
 
-            <h2>Mi a következő lépés?</h2>
-            <p>
-                Először készüljön el a <a href="/energetikai-tanusitvany/#arajanlat">kiinduló energetikai tanúsítvány</a>: ebből derül ki a mai besorolás, vagyis hogy 30 vagy 50% támogatás jár. A program feltételeit és a teendőket a <a href="/blog/wekerle-plusz-energetikai-felujitas/">Wekerle+ cikkben</a> gyűjtöttem össze, a hőszivattyús tervezésről pedig <a href="/blog/hoszivattyu-tervezes-elott/">itt olvashat</a>.
-            </p>
         </div>
     </div>
 </Layout>

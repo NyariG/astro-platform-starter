@@ -22,7 +22,7 @@ export async function GET(_context: APIContext) {
         `- [Árak](${CEG.url}/araink/): tervezési díjak, óradíjak, kiszállási díj`,
         `- [Online árajánlat](${CEG.url}/ajanlat/): épületgépészeti árajánlat PDF-ben, 24 órán belül`,
         `- [Tágulási tartály méretező](${CEG.url}/tagtartaly-meretezo/): fűtési és ivóvíz/HMV tágulási tartály térfogata, előfeszítési, töltési és lefúvási nyomása, ajánlott típus`,
-        `- [Wekerle+ kalkulátor](${CEG.url}/wekerle-kalkulator/): ingyenes becslő, hogy a tervezett szigetelés, ablakcsere vagy hőszivattyú valószínűleg eléri-e a 30% vagy az 50% primerenergia-megtakarítást; egy régi, szigeteletlen háznál a fal és a padlás/tető szigetelése együtt jellemzően hozza a 30%-ot, az ablakcsere egyedül nem`,
+        `- [Wekerle+ kalkulátor](${CEG.url}/wekerle-kalkulator/): ingyenes becslő, hogy a tervezett szigetelés, ablakcsere vagy hőszivattyú valószínűleg eléri-e a kötelező 30% primerenergia-megtakarítást, és a ház mai besorolása alapján mennyi támogatás járhat (A–C: nincs, D–G: 30%, H–I: 50%); egy régi, szigeteletlen háznál a fal és a padlás/tető szigetelése együtt jellemzően hozza a 30%-ot, az ablakcsere egyedül nem; az eredmény alatt tájékoztató hitelkalkulátor mutatja a havi törlesztőt a támogatás levonása előtt és után`,
         `- [Blog](${CEG.url}/blog/): gyakorlati cikkek`,
         '',
         '## Cikkek',
