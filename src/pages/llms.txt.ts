@@ -2,9 +2,13 @@ import type { APIContext } from 'astro';
 import { getCollection } from 'astro:content';
 import { CEG } from '../data/ceg';
 import { SZERZO } from '../data/blog';
+import { EPULET_TIPUSOK, EPULET_TIPUS_KODOK, KISZALLAS, NAGY_ALAPTERULET_M2, WEKERLE_CSOMAG, WEKERLE_MAX_KM, forint } from '../utils/tanusitvany/arazas';
 
 export async function GET(_context: APIContext) {
     const cikkek = (await getCollection('blog', ({ data }) => !data.vazlat)).sort((a, b) => b.data.megjelent.getTime() - a.data.megjelent.getTime());
+
+    const { kezdo, zaro } = WEKERLE_CSOMAG;
+    const simaArak = EPULET_TIPUS_KODOK.map((kod) => `${EPULET_TIPUSOK[kod].nev.toLowerCase()} ${forint(EPULET_TIPUSOK[kod].ar)}`).join(', ');
 
     const sorok = [
         `# ${CEG.nev}`,
@@ -18,7 +22,7 @@ export async function GET(_context: APIContext) {
         '## Oldalak',
         '',
         `- [Kezdőlap](${CEG.url}/): szolgáltatások áttekintése`,
-        `- [Energetikai tanúsítvány](${CEG.url}/energetikai-tanusitvany/): mikor kell, hogyan készül, ajánlatkérés`,
+        `- [Energetikai tanúsítvány](${CEG.url}/energetikai-tanusitvany/): mikor kell, hogyan készül, ajánlatkérés azonnali árral. Sima tanúsítvány (adásvétel, bérbeadás, használatbavétel) ${NAGY_ALAPTERULET_M2} m²-ig: ${simaArak}; a kiszállás ${KISZALLAS.kiindulas} ${KISZALLAS.ingyenesKm} km-es körzetében ingyenes. Wekerle+ csomag családi házra és sorházra ${NAGY_ALAPTERULET_M2} m²-ig: ${forint(kezdo.ar + zaro.ar)} (${kezdo.nev.toLowerCase()} ${forint(kezdo.ar)}: ${kezdo.tartalom.join(', ')}; ${zaro.nev.toLowerCase()} ${forint(zaro.ar)}: ${zaro.tartalom.join(', ')}), ${KISZALLAS.kiindulas} ${WEKERLE_MAX_KM} km-es körzetében kiszállással együtt, távolabb egyedi ár`,
         `- [Árak](${CEG.url}/araink/): tervezési díjak, óradíjak, kiszállási díj`,
         `- [Online árajánlat](${CEG.url}/ajanlat/): épületgépészeti árajánlat PDF-ben, 24 órán belül`,
         `- [Tágulási tartály méretező](${CEG.url}/tagtartaly-meretezo/): fűtési és ivóvíz/HMV tágulási tartály térfogata, előfeszítési, töltési és lefúvási nyomása, ajánlott típus`,

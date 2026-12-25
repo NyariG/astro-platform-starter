@@ -6,7 +6,7 @@ const BLOG_MAPPA = 'src/content/blog';
 
 const OLDAL_FORRASOK = {
     '/': ['src/pages/index.astro', 'src/components/Contact.astro'],
-    '/energetikai-tanusitvany/': ['src/pages/energetikai-tanusitvany.astro', 'src/components/TanusitvanyArajanlat.astro'],
+    '/energetikai-tanusitvany/': ['src/pages/energetikai-tanusitvany.astro', 'src/components/TanusitvanyArajanlat.astro', 'src/utils/tanusitvany/arazas.ts'],
     '/tagtartaly-meretezo/': ['src/pages/tagtartaly-meretezo.astro', 'src/components/TagtartalyMeretezo.astro'],
     '/wekerle-kalkulator/': ['src/pages/wekerle-kalkulator.astro', 'src/components/WekerleBecslo.astro', 'src/components/WekerlePenzugyi.astro', 'src/utils/wekerle/becsles.ts', 'src/utils/wekerle/hitel.ts'],
     '/adatkezelesi/': ['src/pages/adatkezelesi.astro'],

@@ -7,7 +7,38 @@ import Megosztas from '../components/Megosztas.astro';
 import TanusitvanyArajanlat from '../components/TanusitvanyArajanlat.astro';
 import WekerleSav from '../components/WekerleSav.astro';
 import { CEG } from '../data/ceg';
-import { morzsaSema, szervezetSema, szolgaltatasSema } from '../utils/seo';
+import { gyikSema, morzsaSema, szervezetSema, szolgaltatasSema } from '../utils/seo';
+import { EPULET_TIPUSOK, EPULET_TIPUS_KODOK, KISZALLAS, NAGY_ALAPTERULET_M2, WEKERLE_CSOMAG, WEKERLE_MAX_KM, forint } from '../utils/tanusitvany/arazas';
+
+const legkisebbAr = Math.min(...EPULET_TIPUS_KODOK.map((kod) => EPULET_TIPUSOK[kod].ar));
+const { kezdo, zaro } = WEKERLE_CSOMAG;
+
+const gyik = [
+    {
+        kerdes: 'Mennyibe kerül az energetikai tanúsítvány?',
+        valasz: `${NAGY_ALAPTERULET_M2} m²-ig társasházi lakásnál ${forint(EPULET_TIPUSOK.lakas.ar)}, sorháznál ${forint(EPULET_TIPUSOK.sorhaz.ar)}, egyszintes családi háznál ${forint(EPULET_TIPUSOK['haz-egyszintes'].ar)}, többszintesnél ${forint(EPULET_TIPUSOK['haz-tobbszintes'].ar)}. Abdától ${KISZALLAS.ingyenesKm} km-ig nincs kiszállási díj, azon túl minden megkezdett ${KISZALLAS.savKm} km ${forint(KISZALLAS.savDij)}.`
+    },
+    {
+        kerdes: 'Mit tartalmaz a Wekerle+ csomag, és mennyibe kerül?',
+        valasz: `Családi házra és sorházra ${NAGY_ALAPTERULET_M2} m²-ig összesen ${forint(kezdo.ar + zaro.ar)}. A kezdő csomag ${forint(kezdo.ar)}: ${kezdo.tartalom.join(', ')}. A végtanúsítás ${forint(zaro.ar)}: ${zaro.tartalom.join(', ')}. Abdától ${WEKERLE_MAX_KM} km-ig a kiszállás mindkét alkalommal az árban van, távolabb egyedi árat adok.`
+    },
+    {
+        kerdes: 'Mikor kell elkészülnie a kiinduló tanúsítványnak a Wekerle+ programhoz?',
+        valasz: 'Még a felújítás megkezdése előtt. Ebből derül ki a ház mai besorolása, és ehhez mérik a legalább 30% energiamegtakarítást. A felújítás után készül a záró tanúsítvány, amely a megtakarítást igazolja.'
+    },
+    {
+        kerdes: 'Elszámolható a tanúsítás díja a Wekerle+ pályázatban?',
+        valasz: 'Várhatóan igen, de a részletes szabályok még nem jelentek meg. A pontos feltételeket a végleges felhívás tartalmazza majd.'
+    },
+    {
+        kerdes: 'Meddig érvényes az energetikai tanúsítvány?',
+        valasz: 'A 2023. november 1. óta kiállított tanúsítvány öt évig hatályos. Ezen belül több eladáshoz vagy bérbeadáshoz is felhasználható, ha az épületen közben nem végeztek az energetikai jellemzőket érintő átalakítást.'
+    },
+    {
+        kerdes: 'Hogyan készüljek a helyszíni felmérésre?',
+        valasz: 'Egy átlagos felmérés 30–60 perc. Megkönnyíti a munkát, ha kéznél vannak a tervek, az építés és a felújítások éve, valamint a fűtési rendszer adatai.'
+    }
+];
 
 const semak = [
     szervezetSema(),
@@ -15,8 +46,27 @@ const semak = [
         nev: 'Energetikai tanúsítvány készítése',
         leiras: 'Hiteles energetikai tanúsítvány adásvételhez, bérbeadáshoz és új épület használatbavételéhez, helyszíni felméréssel.',
         utvonal: '/energetikai-tanusitvany/',
-        terulet: ['Győr', 'Abda', 'Győr-Moson-Sopron vármegye']
+        terulet: ['Győr', 'Abda', 'Győr-Moson-Sopron vármegye'],
+        ajanlatok: EPULET_TIPUS_KODOK.map((kod) => ({
+            nev: `Energetikai tanúsítvány – ${EPULET_TIPUSOK[kod].nev}`,
+            leiras: `${NAGY_ALAPTERULET_M2} m²-ig. A kiszállás ${KISZALLAS.kiindulas} ${KISZALLAS.ingyenesKm} km-es körzetében ingyenes, távolabb külön díjas.`,
+            ar: EPULET_TIPUSOK[kod].ar
+        }))
     }),
+    szolgaltatasSema({
+        nev: 'Wekerle+ energetikai csomag',
+        leiras: 'Kiinduló és záró energetikai tanúsítvány a Wekerle+ felújítási programhoz, a tervezett felújítás energetikai számításával és az energetikai nyilatkozatokkal.',
+        utvonal: '/energetikai-tanusitvany/',
+        terulet: ['Győr', 'Abda', 'Győr-Moson-Sopron vármegye'],
+        ajanlatok: [
+            {
+                nev: 'Wekerle+ csomag családi házra és sorházra',
+                leiras: `${kezdo.nev} ${forint(kezdo.ar)}, ${zaro.nev.toLowerCase()} ${forint(zaro.ar)}. ${NAGY_ALAPTERULET_M2} m²-ig, ${KISZALLAS.kiindulas} ${WEKERLE_MAX_KM} km-es körzetében kiszállással együtt.`,
+                ar: kezdo.ar + zaro.ar
+            }
+        ]
+    }),
+    gyikSema(gyik),
     morzsaSema([
         { nev: 'Kezdőlap', utvonal: '/' },
         { nev: 'Energetikai tanúsítvány', utvonal: '/energetikai-tanusitvany/' }
@@ -73,7 +123,7 @@ const processSteps = [
 
 <Layout
     title="Energetikai tanúsítvány Győrben és környékén – Nyári Terv"
-    description="Hiteles energetikai tanúsítvány eladáshoz, bérbeadáshoz és új épülethez Győrben és környékén. Helyszíni felmérés, gyors ügyintézés, előre egyeztetett ár."
+    description={`Energetikai tanúsítvány eladáshoz, bérbeadáshoz és új épülethez ${forint(legkisebbAr)}-tól, Wekerle+ pályázathoz fix áron. Győr és környéke, azonnali online ár.`}
     ogKep="/images/og-energetikai-tanusitvany.png"
     semak={semak}
 >
@@ -207,6 +257,24 @@ const processSteps = [
     <WekerleSav />
 
     <TanusitvanyArajanlat />
+
+    <section class="section bg-p-vaj" aria-labelledby="gyik-cim">
+        <div class="container-custom">
+            <div class="mx-auto max-w-3xl">
+                <h2 id="gyik-cim" class="text-center">Gyakori kérdések</h2>
+                <div class="mt-10 space-y-4">
+                    {
+                        gyik.map((elem) => (
+                            <details class="rounded-xl border border-slate-200 bg-white p-5">
+                                <summary class="cursor-pointer font-semibold text-slate-900">{elem.kerdes}</summary>
+                                <p class="mt-3 text-slate-600">{elem.valasz}</p>
+                            </details>
+                        ))
+                    }
+                </div>
+            </div>
+        </div>
+    </section>
 
     <!-- Contact Section -->
     <Contact />

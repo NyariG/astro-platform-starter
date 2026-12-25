@@ -85,7 +85,9 @@ export function webhelySema() {
     };
 }
 
-export function szolgaltatasSema(szolgaltatas: { nev: string; leiras: string; utvonal: string; terulet: string[] }) {
+export type ArAjanlat = { nev: string; leiras: string; ar: number };
+
+export function szolgaltatasSema(szolgaltatas: { nev: string; leiras: string; utvonal: string; terulet: string[]; ajanlatok?: ArAjanlat[] }) {
     return {
         '@context': 'https://schema.org',
         '@type': 'Service',
@@ -93,7 +95,17 @@ export function szolgaltatasSema(szolgaltatas: { nev: string; leiras: string; ut
         description: szolgaltatas.leiras,
         url: kanonikusUrl(szolgaltatas.utvonal),
         provider: { '@id': `${CEG.url}/#szervezet` },
-        areaServed: szolgaltatas.terulet.map((nev) => ({ '@type': 'Place', name: nev }))
+        areaServed: szolgaltatas.terulet.map((nev) => ({ '@type': 'Place', name: nev })),
+        ...(szolgaltatas.ajanlatok && {
+            offers: szolgaltatas.ajanlatok.map((ajanlat) => ({
+                '@type': 'Offer',
+                name: ajanlat.nev,
+                description: ajanlat.leiras,
+                price: ajanlat.ar,
+                priceCurrency: 'HUF',
+                url: kanonikusUrl(szolgaltatas.utvonal)
+            }))
+        })
     };
 }
 

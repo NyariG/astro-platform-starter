@@ -35,7 +35,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
         return valasz(429, { ok: false, uzenet: 'Ma már több ajánlatkérés érkezett erről a címről. Kérjük, hívjon telefonon.' });
     }
 
-    const ar = arajanlat(keres.tipus, keres.telepules, keres.nagy);
+    const ar = arajanlat(keres.tipus, keres.telepules, keres.nagy, keres.cel);
 
     const [adminEmail, telegram] = await Promise.allSettled([emailKuldes(ertesitesiCimek(), adminLevel(keres, ar), keres.email), telegramErtesites(telegramUzenet(keres, ar))]);
 

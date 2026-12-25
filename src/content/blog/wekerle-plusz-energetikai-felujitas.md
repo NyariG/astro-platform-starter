@@ -104,6 +104,6 @@ Nemcsak a tanúsítványt készítem el, hanem a felújítás gépészeti rész�
 
 Így egy helyen készül a 30%-os megtakarítás kiszámítása, a gépészet terve és a kivitelezés, és a záró tanúsítványnál nem érheti meglepetés.
 
-A kiinduló tanúsítvány árát az [energetikai tanúsítvány oldalon](/energetikai-tanusitvany/#arajanlat) azonnal kiszámolhatja, a gépészeti felújításról pedig a [kapcsolati űrlapon](/#kapcsolat) vagy telefonon egyeztethetünk.
+A kiinduló tanúsítvány árát az [energetikai tanúsítvány oldalon](/energetikai-tanusitvany/?cel=wekerle#arajanlat) azonnal kiszámolhatja, a gépészeti felújításról pedig a [kapcsolati űrlapon](/#kapcsolat) vagy telefonon egyeztethetünk.
 
 Források: [Wekerle+ tájékoztató, wekerle.kormany.hu](https://wekerle.kormany.hu/) (2026. november 19.), [energiamernok.hu összefoglaló](https://energiamernok.hu/wekerle-plusz-energia-program/).

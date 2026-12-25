@@ -34,7 +34,9 @@ npx vitest run         # teljes teszt-suite
 
 - Űrlap: `src/components/TanusitvanyArajanlat.astro` (vanilla JS, élő ár). Végpont: `POST /api/tanusitvany-ajanlat`. Logika: `src/utils/tanusitvany/` (`arazas.ts` alapdíjak + kiszállás, `schema.ts` zod, `uzenetek.ts` levelek/Telegram, `kuldes.ts` SMTP2GO + Telegram + napi 5/IP limit a `tanusitvany` Blobs-store-ban).
 - Árak: lakás 30 000, sorház 35 000, egyszintes ház 35 000, többszintes ház 42 000 Ft; 200 m² felett egyedi. Kiszállás: Abdától közúton 15 km-ig 0, felette minden megkezdett 5 km 2000 Ft. A szerver mindig újraszámol.
+- Két változat (`cel` mező, `CELOK`): `sima` (adásvétel, bérbeadás, használatbavétel; a fenti árak) és `wekerle` (`WEKERLE_CSOMAG`: kezdő csomag 135 000 Ft + végtanúsítás 45 000 Ft, a kiszállás Abdától közúton 50 km-ig (`WEKERLE_MAX_KM`) mindkétszer az árban, felette egyedi ár). Wekerle+ csak sorházra és családi házra kérhető; 200 m² felett és listán kívüli településnél egyedi. A Wekerle-oldalak gombjai a `?cel=wekerle#arajanlat` címre mutatnak.
 - Távolságok: `src/data/telepulesek-abda.json` (753 település, 100 km-es kör, OSM/OSRM, egyszer generálva: `node scripts/tanusitvany-telepulesek.mjs`). Listán kívüli település: egyedi ár.
+- Az oldal GYIK-je (`gyik` + FAQPage), a Service/Offer sémák, a metaleírás és a `llms.txt` az árakat az `arazas.ts`-ből veszi. Az elszámolhatóság csak „várhatóan”, amíg a Wekerle+ rendelet meg nem jelenik.
 - Az `/ajanlat` modulból csak meghív (`sendMessage`, `listAdmins`, `readEnv`, `hashIp`, `dateKey`), nem módosítja.
 - Env: `TANUSITVANY_NOTIFY_EMAIL` (alapértelmezés: tanusitvany@nyariterv.hu), opcionális `TANUSITVANY_SENDER_EMAIL` (különben `QUOTE_SENDER_EMAIL`).
 

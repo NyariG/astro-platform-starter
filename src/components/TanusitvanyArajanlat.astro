@@ -1,6 +1,6 @@
 ---
 import telepulesek from '../data/telepulesek-abda.json';
-import { EPULET_TIPUSOK, EPULET_TIPUS_KODOK, KISZALLAS, NAGY_ALAPTERULET_M2, forint } from '../utils/tanusitvany/arazas';
+import { CELOK, CEL_KODOK, EPULET_TIPUSOK, EPULET_TIPUS_KODOK, KISZALLAS, NAGY_ALAPTERULET_M2, WEKERLE_CSOMAG, WEKERLE_MAX_KM, forint } from '../utils/tanusitvany/arazas';
 
 const mezo = 'w-full min-h-11 rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-slate-900 shadow-sm transition placeholder:text-slate-400 focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none';
 const cimke = 'mb-1.5 block text-sm font-semibold text-slate-800';
@@ -11,23 +11,41 @@ const cimke = 'mb-1.5 block text-sm font-semibold text-slate-800';
         <div class="mx-auto max-w-2xl text-center">
             <h2>Kérjen árajánlatot energetikai tanúsítványra</h2>
             <p class="mt-4 text-lg text-slate-600">
-                Válassza ki az épület típusát és a települést, és azonnal látja a végösszeget. Abdától {KISZALLAS.ingyenesKm} km-en belül nincs kiszállási díj, azon túl minden megkezdett {KISZALLAS.savKm} km {forint(KISZALLAS.savDij)}.
+                Válassza ki, mire kell a tanúsítvány, és azonnal látja a végösszeget. Sima tanúsítványnál Abdától {KISZALLAS.ingyenesKm} km-en belül nincs kiszállási díj, azon túl minden megkezdett {KISZALLAS.savKm} km {forint(KISZALLAS.savDij)}. A Wekerle+ csomag ára Abdától {WEKERLE_MAX_KM} km-ig a kiszállást is tartalmazza, azon túl egyedi árat adok.
             </p>
         </div>
 
         <form id="tanusitvany-urlap" class="mx-auto mt-12 grid max-w-5xl gap-8 lg:grid-cols-[1fr_22rem]" novalidate>
             <div class="space-y-8 rounded-2xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
                 <fieldset>
+                    <legend class={cimke}>Mire kell a tanúsítvány?</legend>
+                    <div class="mt-2 grid gap-3 sm:grid-cols-2">
+                        {
+                            CEL_KODOK.map((kod, i) => (
+                                <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-slate-300 bg-white p-4 transition has-checked:border-primary has-checked:ring-2 has-checked:ring-primary/30">
+                                    <input type="radio" name="cel" value={kod} checked={i === 0} class="mt-1 h-4 w-4 shrink-0 accent-primary" />
+                                    <span>
+                                        <span class="block font-semibold text-slate-900">{CELOK[kod].nev}</span>
+                                        <span class="mt-1 block text-sm text-slate-600">{CELOK[kod].leiras}</span>
+                                    </span>
+                                </label>
+                            ))
+                        }
+                    </div>
+                    <p class="field-error mt-2" data-hiba="cel"></p>
+                </fieldset>
+
+                <fieldset>
                     <legend class={cimke}>Milyen épületről van szó?</legend>
                     <div class="mt-2 grid gap-3 sm:grid-cols-2">
                         {
                             EPULET_TIPUS_KODOK.map((kod, i) => (
-                                <label class="flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-slate-300 bg-white p-4 transition has-checked:border-primary has-checked:ring-2 has-checked:ring-primary/30">
+                                <label data-tipus={kod} class="flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-slate-300 bg-white p-4 transition has-checked:border-primary has-checked:ring-2 has-checked:ring-primary/30">
                                     <span class="flex items-center gap-3">
                                         <input type="radio" name="tipus" value={kod} checked={i === 0} class="h-4 w-4 accent-primary" />
                                         <span class="font-semibold text-slate-900">{EPULET_TIPUSOK[kod].nev}</span>
                                     </span>
-                                    <span class="text-sm whitespace-nowrap text-slate-500">{forint(EPULET_TIPUSOK[kod].ar)}</span>
+                                    <span data-tipus-ar class="text-sm whitespace-nowrap text-slate-500">{forint(EPULET_TIPUSOK[kod].ar)}</span>
                                 </label>
                             ))
                         }
@@ -88,10 +106,23 @@ const cimke = 'mb-1.5 block text-sm font-semibold text-slate-800';
 
             <aside class="h-fit rounded-2xl bg-slate-900 p-6 text-white sm:p-8 lg:sticky lg:top-24">
                 <p class="text-sm font-semibold tracking-wider text-slate-400 uppercase">Az Ön ára</p>
-                <dl class="mt-5 space-y-3 text-sm">
+                <dl data-nezet="sima" class="mt-5 space-y-3 text-sm">
                     <div class="flex justify-between gap-4"><dt class="text-slate-400">Alapdíj</dt><dd data-ar="alapdij">–</dd></div>
                     <div class="flex justify-between gap-4"><dt class="text-slate-400">Kiszállás</dt><dd data-ar="kiszallas">–</dd></div>
                 </dl>
+                <div data-nezet="wekerle" class="mt-5 space-y-5 text-sm" hidden>
+                    {
+                        (['kezdo', 'zaro'] as const).map((resz) => (
+                            <div>
+                                <p class="flex justify-between gap-4 text-base font-semibold"><span>{WEKERLE_CSOMAG[resz].nev}</span><span class="whitespace-nowrap" data-ar={resz}>{forint(WEKERLE_CSOMAG[resz].ar)}</span></p>
+                                <ul class="mt-2 list-disc space-y-1 pl-5 text-slate-300">
+                                    {WEKERLE_CSOMAG[resz].tartalom.map((tetel) => <li>{tetel}</li>)}
+                                </ul>
+                            </div>
+                        ))
+                    }
+                    <p class="rounded-lg bg-white/10 p-3 font-semibold">A csomag díja a pályázatban várhatóan teljes mértékben elszámolható.</p>
+                </div>
                 <div class="mt-5 border-t border-slate-700 pt-5">
                     <p class="text-slate-400">Végösszeg</p>
                     <p class="mt-1 text-4xl font-bold tracking-tight" data-ar="vegosszeg">–</p>
@@ -105,7 +136,7 @@ const cimke = 'mb-1.5 block text-sm font-semibold text-slate-800';
 </section>
 
 <script>
-    import { arajanlat, forint, type EpuletTipus } from '../utils/tanusitvany/arazas';
+    import { arajanlat, forint, tipusValaszthato, type Cel, type EpuletTipus } from '../utils/tanusitvany/arazas';
 
     const urlapElem = document.getElementById('tanusitvany-urlap') as HTMLFormElement | null;
 
@@ -114,20 +145,42 @@ const cimke = 'mb-1.5 block text-sm font-semibold text-slate-800';
         const mezoErtek = (nev: string) => (urlap.elements.namedItem(nev) as HTMLInputElement | null)?.value ?? '';
         const jelolt = (nev: string) => Boolean((urlap.elements.namedItem(nev) as HTMLInputElement | null)?.checked);
         const tipus = () => (urlap.querySelector<HTMLInputElement>('input[name="tipus"]:checked')?.value ?? 'lakas') as EpuletTipus;
+        const cel = () => (urlap.querySelector<HTMLInputElement>('input[name="cel"]:checked')?.value ?? 'sima') as Cel;
         const ki = (kulcs: string) => urlap.querySelector<HTMLElement>(`[data-ar="${kulcs}"]`)!;
         const tavolsag = urlap.querySelector<HTMLElement>('[data-tavolsag]')!;
         const megjegyzes = urlap.querySelector<HTMLElement>('[data-ar-megjegyzes]')!;
         const allapot = urlap.querySelector<HTMLElement>('[data-allapot]')!;
         const gomb = urlap.querySelector<HTMLButtonElement>('button[type="submit"]')!;
 
+        function celBeallitas(ertek: Cel) {
+            const valaszto = urlap.querySelector<HTMLInputElement>(`input[name="cel"][value="${ertek}"]`);
+            if (valaszto) valaszto.checked = true;
+        }
+
+        function nezetValtas() {
+            const wekerle = cel() === 'wekerle';
+            urlap.querySelectorAll<HTMLElement>('[data-nezet]').forEach((el) => (el.hidden = el.dataset.nezet !== cel()));
+            urlap.querySelectorAll<HTMLElement>('[data-tipus-ar]').forEach((el) => (el.hidden = wekerle));
+            urlap.querySelectorAll<HTMLElement>('[data-tipus]').forEach((el) => {
+                const valaszthato = tipusValaszthato(cel(), el.dataset.tipus as EpuletTipus);
+                el.classList.toggle('hidden', !valaszthato);
+                el.classList.toggle('flex', valaszthato);
+            });
+            if (!tipusValaszthato(cel(), tipus())) urlap.querySelector<HTMLInputElement>('input[name="tipus"][value="haz-egyszintes"]')!.checked = true;
+        }
+
         function frissit() {
+            nezetValtas();
             const telepules = mezoErtek('telepules');
-            const ar = arajanlat(tipus(), telepules, jelolt('nagy'));
+            const ar = arajanlat(tipus(), telepules, jelolt('nagy'), cel());
+            ki('kezdo').textContent = ar.kezdo === null ? 'egyedi' : forint(ar.kezdo);
+            ki('zaro').textContent = ar.zaro === null ? 'egyedi' : forint(ar.zaro);
             ki('alapdij').textContent = ar.alapdij === null ? 'egyedi' : forint(ar.alapdij);
             ki('kiszallas').textContent = ar.kiszallas === null ? (telepules.trim() ? 'egyedi' : '–') : forint(ar.kiszallas);
-            ki('vegosszeg').textContent = ar.vegosszeg === null ? (ar.nagy || (telepules.trim() && !ar.telepulesIsmert) ? 'Egyedi ár' : '–') : forint(ar.vegosszeg);
+            const elozetes = ar.cel === 'wekerle' && !telepules.trim() ? ar.alapdij : null;
+            ki('vegosszeg').textContent = elozetes !== null ? forint(elozetes) : ar.vegosszeg === null ? (ar.nagy || telepules.trim() ? 'Egyedi ár' : '–') : forint(ar.vegosszeg);
             tavolsag.textContent = ar.km !== null ? `Közúti távolság Abdától: kb. ${ar.km.toLocaleString('hu-HU')} km` : telepules.trim().length > 2 ? 'Ezt a települést nem találom a listában. Küldje el így is, egyedi árat adok.' : '';
-            megjegyzes.textContent = ar.vegosszeg !== null ? 'A végösszeg a kiszállási díjat is tartalmazza.' : '';
+            megjegyzes.textContent = ar.vegosszeg === null ? (ar.nagy || telepules.trim() ? 'Keresni fogom az egyedi árajánlattal.' : '') : ar.cel === 'wekerle' ? 'Mindkét kiszállás az árban van. A végtanúsítást a felújítás után kell fizetni.' : 'A végösszeg a kiszállási díjat is tartalmazza.';
         }
 
         function hibakTorlese() {
@@ -137,6 +190,7 @@ const cimke = 'mb-1.5 block text-sm font-semibold text-slate-800';
 
         urlap.addEventListener('input', frissit);
         urlap.addEventListener('change', frissit);
+        if (new URLSearchParams(location.search).get('cel') === 'wekerle') celBeallitas('wekerle');
         frissit();
 
         urlap.addEventListener('submit', async (esemeny) => {
@@ -147,6 +201,7 @@ const cimke = 'mb-1.5 block text-sm font-semibold text-slate-800';
             gomb.disabled = true;
 
             const adat = {
+                cel: cel(),
                 tipus: tipus(),
                 nagy: jelolt('nagy'),
                 telepules: mezoErtek('telepules'),
@@ -163,6 +218,7 @@ const cimke = 'mb-1.5 block text-sm font-semibold text-slate-800';
                 const json = (await valasz.json().catch(() => ({}))) as { ok?: boolean; uzenet?: string; hibak?: Record<string, string>; visszaigazolas?: boolean };
                 if (valasz.ok && json.ok) {
                     urlap.reset();
+                    celBeallitas(adat.cel);
                     frissit();
                     allapot.className = 'mt-4 text-sm font-semibold text-emerald-300';
                     allapot.textContent = json.visszaigazolas === false ? 'Köszönöm, megkaptam! Hamarosan hívom a megadott számon.' : 'Köszönöm, megkaptam! A visszaigazolást elküldtem e-mailben, és hamarosan hívom.';

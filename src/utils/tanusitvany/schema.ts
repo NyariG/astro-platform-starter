@@ -1,7 +1,8 @@
 import { z } from 'zod';
-import { EPULET_TIPUS_KODOK } from './arazas';
+import { CEL_KODOK, EPULET_TIPUS_KODOK, tipusValaszthato } from './arazas';
 
 export const tanusitvanyKeresSema = z.object({
+    cel: z.enum(CEL_KODOK, { errorMap: () => ({ message: 'Válassza ki, mire kell a tanúsítvány.' }) }).default('sima'),
     tipus: z.enum(EPULET_TIPUS_KODOK, { errorMap: () => ({ message: 'Válassza ki az épület típusát.' }) }),
     nagy: z.boolean().default(false),
     telepules: z.string().trim().min(2, 'Adja meg a település nevét.').max(80, 'Túl hosszú településnév.'),
@@ -14,7 +15,7 @@ export const tanusitvanyKeresSema = z.object({
     mikor: z.string().trim().max(500, 'Legfeljebb 500 karakter.').default(''),
     adatkezeles: z.literal(true, { errorMap: () => ({ message: 'Az adatkezelési tájékoztató elfogadása szükséges.' }) }),
     weboldal: z.string().max(0).optional().default('')
-});
+}).refine((keres) => tipusValaszthato(keres.cel, keres.tipus), { path: ['tipus'], message: 'A Wekerle+ csomag családi házra és sorházra kérhető.' });
 
 export type TanusitvanyKeres = z.infer<typeof tanusitvanyKeresSema>;
 
